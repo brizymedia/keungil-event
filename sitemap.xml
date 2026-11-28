@@ -557,7 +557,7 @@
   </url>
   <url>
     <loc>https://xn--wk0bn7yi8h24iszc.com/blog/</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
@@ -593,25 +593,25 @@
   </url>
   <url>
     <loc>https://xn--wk0bn7yi8h24iszc.com/blog/goheung/</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://xn--wk0bn7yi8h24iszc.com/blog/hadong/</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://xn--wk0bn7yi8h24iszc.com/blog/namwon/</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://xn--wk0bn7yi8h24iszc.com/blog/tongyeong/</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -620,6 +620,54 @@
     <lastmod>2026-09-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://xn--wk0bn7yi8h24iszc.com/blog/%EA%B3%A0%ED%9D%A5-%EA%B0%9C%EB%A7%89%EC%8B%9D-%ED%96%89%EC%82%AC-%EC%B6%95%EC%A0%9C-%EA%B0%9C%EB%A7%89%ED%98%95%EA%B3%BC-%EA%B8%B0%EA%B4%80-%EA%B0%9C%ED%9A%8C%ED%98%95%EC%9C%BC%EB%A1%9C-%EB%82%98%EB%88%95%EB%8B%88%EB%8B%A4/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://cdn.jsdelivr.net/gh/brizymedia/keungil-event@photos/photos/festival/006.jpg</image:loc><image:title>밤 무대의 LED 전광판과 공연이 이어지는 모습</image:title><image:caption></image:caption></image:image>
+    <image:image><image:loc>https://cdn.jsdelivr.net/gh/brizymedia/keungil-event@photos/photos/festival/004.jpg</image:loc><image:title>트러스 구조물을 세우는 중인 무대와 장비 트럭이 보이는 모습</image:title><image:caption></image:caption></image:image>
+    <image:image><image:loc>https://cdn.jsdelivr.net/gh/brizymedia/keungil-event@photos/photos/groundbreaking/006.jpg</image:loc><image:title>금색 가위와 흰 장갑이 놓인 모습</image:title><image:caption></image:caption></image:image>
+    <image:image><image:loc>https://cdn.jsdelivr.net/gh/brizymedia/keungil-event@photos/photos/conference/054.jpg</image:loc><image:title>연단 발표와 LED 화면이 보이는 모습</image:title><image:caption></image:caption></image:image>
+  </url>
+  <url>
+    <loc>https://xn--wk0bn7yi8h24iszc.com/blog/%EB%82%A8%EC%9B%90-%EC%9B%8C%ED%81%AC%EC%88%8D-%ED%96%89%EC%82%AC-%ED%9A%8C%EC%9D%98%ED%98%95%EA%B3%BC-%EC%95%BC%EC%99%B8-%EB%8B%A8%ED%95%A9%ED%98%95%EC%9C%BC%EB%A1%9C-%EB%82%98%EB%88%95%EB%8B%88%EB%8B%A4/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://cdn.jsdelivr.net/gh/brizymedia/keungil-event@photos/photos/conference/006.jpg</image:loc><image:title>LED 발표 화면과 카메라, 스피커가 보이고 회의석에 모니터가 놓인 모습</image:title><image:caption></image:caption></image:image>
+    <image:image><image:loc>https://cdn.jsdelivr.net/gh/brizymedia/keungil-event@photos/photos/busking/005.jpg</image:loc><image:title>밤 야외 무대에서 밴드 공연이 이어지고 뒤로 음향 장비가 보이는 모습</image:title><image:caption></image:caption></image:image>
+    <image:image><image:loc>https://cdn.jsdelivr.net/gh/brizymedia/keungil-event@photos/photos/ceremony/003.jpg</image:loc><image:title>연회장 무대에서 색소폰과 키보드 축하 공연이 이어지고 원탁이 배치된 모습</image:title><image:caption></image:caption></image:image>
+  </url>
+  <url>
+    <loc>https://xn--wk0bn7yi8h24iszc.com/blog/%ED%86%B5%EC%98%81-%EB%AC%B4%EB%8C%80%EC%A1%B0%EB%AA%85-%EB%8C%80%EC%97%AC-%EA%B3%B5%EC%97%B0%ED%98%95%EA%B3%BC-%EA%B8%B0%EA%B4%80-%ED%96%89%EC%82%AC%ED%98%95%EC%9C%BC%EB%A1%9C-%EB%82%98%EB%88%95%EB%8B%88%EB%8B%A4/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://cdn.jsdelivr.net/gh/brizymedia/keungil-event@photos/photos/groundbreaking/009.jpg</image:loc><image:title>레드카펫이 깔린 야외 무대 위에 무빙헤드 조명이 보이는 모습</image:title><image:caption></image:caption></image:image>
+    <image:image><image:loc>https://cdn.jsdelivr.net/gh/brizymedia/keungil-event@photos/photos/ceremony/009.jpg</image:loc><image:title>레드카펫과 LED 화면이 놓인 무대 바닥에 무빙라이트를 깐 모습</image:title><image:caption></image:caption></image:image>
+    <image:image><image:loc>https://cdn.jsdelivr.net/gh/brizymedia/keungil-event@photos/photos/conference/041.jpg</image:loc><image:title>공연장 무대 LED 화면과 객석이 보이는 모습</image:title><image:caption></image:caption></image:image>
+    <image:image><image:loc>https://cdn.jsdelivr.net/gh/brizymedia/keungil-event@photos/photos/busking/009.jpg</image:loc><image:title>강변 야외 좌석과 스피커가 있고 국악 · 어쿠스틱 공연이 이어지는 모습</image:title><image:caption></image:caption></image:image>
+  </url>
+  <url>
+    <loc>https://xn--wk0bn7yi8h24iszc.com/blog/%ED%95%98%EB%8F%99-%EC%B0%BD%EB%A6%BD%EA%B8%B0%EB%85%90%EC%8B%9D-%EC%95%BC%EC%99%B8-%EB%B2%84%EC%8A%A4%ED%82%B9%ED%98%95%EA%B3%BC-%EC%8B%A4%EB%82%B4-%EA%B0%95%EB%8B%B9%ED%98%95%EC%9C%BC%EB%A1%9C-%EB%82%98%EB%88%95%EB%8B%88%EB%8B%A4/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://cdn.jsdelivr.net/gh/brizymedia/keungil-event@photos/photos/ceremony/008.jpg</image:loc><image:title>행사 전 무대에 LED 화면과 레드카펫, 바닥 무빙라이트가 보이는 모습</image:title><image:caption></image:caption></image:image>
+    <image:image><image:loc>https://cdn.jsdelivr.net/gh/brizymedia/keungil-event@photos/photos/busking/002.jpg</image:loc><image:title>매화가 핀 야외 무대에서 MC 진행과 공연이 이어지고 관객석이 보이는 모습</image:title><image:caption></image:caption></image:image>
+    <image:image><image:loc>https://cdn.jsdelivr.net/gh/brizymedia/keungil-event@photos/photos/school/021.jpg</image:loc><image:title>강당 무대를 빈 상태로 세팅해 둔 모습</image:title><image:caption></image:caption></image:image>
+    <image:image><image:loc>https://cdn.jsdelivr.net/gh/brizymedia/keungil-event@photos/photos/ceremony/002.jpg</image:loc><image:title>연회장 무대에서 색소폰과 키보드 축하 공연이 이어지고 원탁이 배치된 모습</image:title><image:caption></image:caption></image:image>
+  </url>
+  <url>
+    <loc>https://xn--wk0bn7yi8h24iszc.com/blog/%ED%95%98%EB%8F%99-%ED%96%89%EC%82%AC-%ED%98%84%EC%88%98%EB%A7%89-%EA%B3%84%EC%A0%88-%EC%B6%95%EC%A0%9C%ED%98%95%EA%B3%BC-%EC%9D%8D%EB%A9%B4-%ED%96%89%EC%82%AC%ED%98%95%EC%9C%BC%EB%A1%9C-%EB%82%98%EB%88%95%EB%8B%88%EB%8B%A4/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://cdn.jsdelivr.net/gh/brizymedia/keungil-event@photos/photos/sports/011.jpg</image:loc><image:title>운동장 입구 트러스 게이트에 현수막이 걸려 있고 모자를 쓴 참가자가 보이는 모습</image:title><image:caption></image:caption></image:image>
+    <image:image><image:loc>https://cdn.jsdelivr.net/gh/brizymedia/keungil-event@photos/photos/festival/018.jpg</image:loc><image:title>해질녘 야외 무대 현수막과 스피커가 보이고 무대 위에 내빈이 서 있는 모습</image:title><image:caption></image:caption></image:image>
+    <image:image><image:loc>https://cdn.jsdelivr.net/gh/brizymedia/keungil-event@photos/photos/sports/013.jpg</image:loc><image:title>운동장 무대에 현수막과 스피커, 내빈석 테이블, 만국기가 보이는 모습</image:title><image:caption></image:caption></image:image>
   </url>
   <url>
     <loc>https://xn--wk0bn7yi8h24iszc.com/blog/%EA%B3%A0%ED%9D%A5-%EC%B0%BD%EB%A6%BD%EA%B8%B0%EB%85%90%EC%8B%9D-%EA%B8%B0%EA%B4%80-%EA%B8%B0%EB%85%90%EC%8B%9D%ED%98%95%EA%B3%BC-%EB%8C%80%ED%98%95-%EB%AC%B4%EB%8C%80%ED%98%95%EC%9C%BC%EB%A1%9C-%EB%82%98%EB%88%95%EB%8B%88%EB%8B%A4/</loc>
