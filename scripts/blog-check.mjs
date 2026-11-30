@@ -7,6 +7,8 @@
  * 형식·자료가 틀린 글, 지어낼 위험이 있는 표현(가격·순위·연혁·후기·경험 늘려 말하기),
  * 목록에 없는 사진, 사진 장소를 속이는 캡션, 근거 없는 사실, 손으로 만든 공식 출처 주소,
  * 견적서에 없는 품목 약속, 동네에 지어낸 특징 붙이기, 지역 이름만 바꾼 글을 막는다. 실패하면 exit 1.
+ * 「축제 · 행사 소식」 글(type:'festival')은 행사판 자료(festival-data.mjs)와 축제 이름 · 기간 · 장소를 글자 그대로 대조한다 — _blog/FESTIVAL.md.
+ *   자료 위치: 환경변수 FESTIVAL_DATA(파일 경로) — 없으면 행사판 주소에서 받는다.
  * 시험 실행 두 번에서 실제로 나온 잘못을 규칙으로 옮겼다 — _blog/GUIDE.md 2장의 예시와 짝.
  */
 import { existsSync, readFileSync } from 'node:fs';
@@ -14,6 +16,7 @@ import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { 글읽기, 지역표, 사진목록, 본문글, 글이미지들, 글자만 } from './build-blog.mjs';
 import { 네이버검사 } from './naver-check.mjs';
+import { 축제자료읽기 } from './festival-data.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const 인자 = process.argv.slice(2);
@@ -29,7 +32,7 @@ const 공식출처 = JSON.parse(readFileSync(resolve(ROOT, '_blog', 'sources.jso
 const 도메인 = (u) => { try { return new URL(u).hostname.replace(/^(www|m)\./, ''); } catch { return null; } };
 const 공식도메인 = new Set(공식출처.map((s) => 도메인(s.url)));
 const 오늘 = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);   // 한국 날짜
-const 지역이름들 = [...지역.values()].filter((r) => r.slug !== 'common').map((r) => r.이름);
+const 지역이름들 = [...지역.values()].filter((r) => r.slug !== 'common' && r.slug !== 'festival').map((r) => r.이름);
 const 정규식글자 = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 /* 자동 견적서(quote.html) 품목 — 견적 항목표에는 이 낱말과 운반 · 설치 · 인력 같은 공통 항목만 */
@@ -97,6 +100,13 @@ const 검사대상 = posts.filter((p) => (새글 ? 새글.has(p._파일) : true)
 const 비교대상 = posts.filter((p) => (새글 ? 새글.has(p._파일) : p.date === 최근날짜));
 if (새글 && 검사대상.length !== 새글.size) 오류.push(`✗ --new 로 준 파일 중 _blog/posts 에 없는 것이 있다: ${[...새글].join(', ')}`);
 
+/* 축제 · 행사 소식 — 새 글이 있으면 행사판 자료를 읽어 둔다(지난 글은 자료에서 빠졌을 수 있어 대조하지 않는다) */
+let 축제자료 = null;
+if (새글 && 검사대상.some((p) => p.type === 'festival')) {
+  try { 축제자료 = await 축제자료읽기(); }
+  catch (e) { 오류.push(`✗ 축제 자료를 읽지 못했다 — ${e.message} (FESTIVAL_DATA=<events.json 경로> 로 줄 수 있다)`); }
+}
+
 for (const p of 검사대상) {
   const r = 지역.get(p.region);
   /* 형식 */
@@ -120,7 +130,8 @@ for (const p of 검사대상) {
   if (글자수(p.title) < 15 || 글자수(p.title) > 50) 틀림(p, `title 은 15~50자 (지금 ${글자수(p.title)})`);
   if (글자수(p.description) < 70 || 글자수(p.description) > 160) 틀림(p, `description 은 70~160자 (지금 ${글자수(p.description)})`);
   if (글자수(p.lead) < 80 || 글자수(p.lead) > 420) 틀림(p, `lead 는 80~420자 (지금 ${글자수(p.lead)})`);
-  if (r && p.region !== 'common' && !p.title.includes(r.이름)) 틀림(p, `title 에 지역 이름(${r.이름})이 없다`);
+  if (r && p.region !== 'common' && p.region !== 'festival' && !p.title.includes(r.이름)) 틀림(p, `title 에 지역 이름(${r.이름})이 없다`);
+  if ((p.type === 'festival') !== (p.region === 'festival')) 틀림(p, "축제 · 행사 소식 글은 type 'festival' 과 region 'festival' 을 같이 쓴다");
   const 키 = 붙여(p.keyword.main);
   if (!붙여(p.title).includes(키)) 틀림(p, `title 에 핵심 키워드 '${p.keyword.main}' 가 없다`);
   if (!붙여(p.description + p.lead).includes(키)) 틀림(p, `description 이나 lead 에 핵심 키워드가 없다`);
@@ -131,8 +142,9 @@ for (const p of 검사대상) {
 
   /* 분량 · 구성 */
   const 길이 = 글자수(본문);
-  if (길이 < 1800) 틀림(p, `본문이 짧다 (${길이}자, 1800자 이상)`);
-  else if (길이 < 2500) 주의(p, `본문 ${길이}자 — 2500자 이상을 권한다`);
+  const [최소, 권장] = p.type === 'festival' ? [1400, 2000] : [1800, 2500];
+  if (길이 < 최소) 틀림(p, `본문이 짧다 (${길이}자, ${최소}자 이상)`);
+  else if (길이 < 권장) 주의(p, `본문 ${길이}자 — ${권장}자 이상을 권한다`);
   const 블록들 = p.sections.flatMap((s) => s.blocks || []);
   p.sections.forEach((s, i) => { if (!s.h2 || !(s.blocks || []).length) 틀림(p, `sections[${i}] 에 h2 나 blocks 가 없다`); });
   if (!블록들.some((b) => b.table)) 주의(p, '표(table)가 하나도 없다');
@@ -144,7 +156,8 @@ for (const p of 검사대상) {
   /* 사진 */
   const 이미지 = 글이미지들(p);
   if (!p.cover) 틀림(p, 'cover 사진이 없다');
-  if (이미지.length < 3) 틀림(p, `사진은 표지 포함 3장 이상 (지금 ${이미지.length})`);
+  const 최소사진 = p.type === 'festival' ? 2 : 3;
+  if (이미지.length < 최소사진) 틀림(p, `사진은 표지 포함 ${최소사진}장 이상 (지금 ${이미지.length})`);
   const 묶음 = new Set();
   for (const im of 이미지) {
     const 정보 = 사진.get(im.path);
@@ -211,8 +224,11 @@ for (const p of 검사대상) {
   });
   if (/「|법\s*(제\s*\d|에\s*따라|상의?\s)|시행령|조례|기상청|고시|지침|데이터랩/.test(본문) && !(p.sources || []).length) 틀림(p, '법·기준·기관·통계 이야기를 했는데 sources 가 비었다');
 
+  /* 축제 · 행사 소식 */
+  if (p.type === 'festival') 축제검사(p, 본문, 캡션들);
+
   /* 근거 — 글에 쓴 사실이 어디서 왔는지 */
-  if (p.region !== 'common') {
+  if (p.region !== 'common' && p.type !== 'festival') {
     const 근거 = p.근거;
     if (!Array.isArray(근거) || 근거.length < 3) 틀림(p, '근거는 3개 이상 — { "내용": 본문에 그대로 있는 구절, "출처": "regions.json" 또는 sources 의 주소 }');
     else {
@@ -238,6 +254,103 @@ for (const p of 검사대상) {
   /* 같은 지역 · 같은 주제 중복 */
   const 같은것 = posts.filter((o) => o !== p && o.region === p.region && o.topic === p.topic);
   if (같은것.length) 틀림(p, `같은 지역·같은 주제 글이 이미 있다: ${같은것.map((o) => o._파일).join(', ')}`);
+}
+
+/* ── 축제 · 행사 소식 (_blog/FESTIVAL.md) ──
+   축제 이름 · 기간 · 장소 · 안내 주소는 행사판 자료와 글자 그대로 같아야 하고, 본문 날짜는 그 기간 안 날짜(또는 출처 근거에 적힌 날짜)만,
+   축제 소개는 공식 출처를 하나 이상 달고, 큰길이 그 축제에 참여했다고 쓰지 않는다(현장기록에 있는 행사만 예외). */
+function 축제검사(p, 본문, 캡션들) {
+  const f = p.festival;
+  if (!f || typeof f !== 'object') { 틀림(p, 'festival 칸이 없다 — 계획(festival-plan)이 준 festival 을 그대로 옮긴다'); return; }
+  for (const k of ['uid', 'title', 'start', 'end', 'place', 'url']) if (typeof f[k] !== 'string' || !f[k]) 틀림(p, `festival.${k} 없음`);
+  if (typeof f.uid !== 'string' || typeof f.start !== 'string' || typeof f.title !== 'string') return;
+  if (p.topic !== `축제:${f.uid}:${f.start}`) 틀림(p, `topic 은 '축제:${f.uid}:${f.start}'`);
+
+  /* 자료 대조 — 새 글만 */
+  if (새글 && 축제자료) {
+    const x = 축제자료.표.get(f.uid);
+    if (!x) 틀림(p, `festival.uid ${f.uid} 가 행사판 자료에 없다`);
+    else {
+      const 자료값 = { title: x.title, start: x.start_date, end: x.end_date, place: x.place, url: x.url };
+      for (const [k, v] of Object.entries(자료값)) if (f[k] !== v) 틀림(p, `festival.${k} 가 자료와 다르다 — 자료 "${v}" / 글 "${f[k]}"`);
+    }
+    if (f.end < 오늘) 틀림(p, `이미 끝난 축제다 (${f.end})`);
+  }
+
+  /* 핵심 키워드는 그 축제 이름 */
+  const 이름 = 붙여(f.title), 키 = 붙여(p.keyword && p.keyword.main);
+  if (!키 || !(이름.includes(키) || 키.includes(이름))) 틀림(p, `keyword.main '${p.keyword && p.keyword.main}' 이 축제 이름 '${f.title}' 과 맞지 않는다`);
+  const 핵심이름 = 붙여(f.title.replace(/^(제\s*\d+\s*회|\d{4}\s*년?)\s*/, ''));
+
+  /* 출처 — 블로그 · 카페 · SNS · 위키는 근거가 아니다. 축제 소개에는 공식 안내를 하나 이상 */
+  const 막힌출처 = /(^|\.)(blog\.naver\.com|cafe\.naver\.com|post\.naver\.com|tistory\.com|brunch\.co\.kr|blog\.daum\.net|cafe\.daum\.net|instagram\.com|facebook\.com|youtube\.com|youtu\.be|namu\.wiki|wikipedia\.org|x\.com|twitter\.com|threads\.net)$/;
+  const 출처주소 = new Set();
+  (p.sources || []).forEach((s) => {
+    const d = 도메인(s && s.url);
+    if (d && 막힌출처.test(d)) 틀림(p, `출처 ${s.url} — 블로그 · 카페 · SNS · 위키는 축제 정보의 근거가 아니다`);
+    else if (s && s.url && s.url !== f.url) 출처주소.add(s.url);
+  });
+  if (!출처주소.size) 틀림(p, '축제를 소개하는 공식 안내(주최 측 · 지자체 · 관광공사 소개 글 · 기사) 주소가 sources 에 하나도 없다 — 찾지 못했으면 그 축제는 쓰지 않는다');
+
+  /* 근거 — 2개 이상, 하나 이상은 공식 안내에서 */
+  const 근거 = Array.isArray(p.근거) ? p.근거 : [];
+  const 본문붙임 = 붙여([본문, ...캡션들, p.title, p.description].join(' '));
+  const 자료글 = 붙여(`${f.title} ${f.place}`);
+  let 출처근거 = 0;
+  if (근거.length < 2) 틀림(p, '근거는 2개 이상 — { "내용": 본문에 그대로 있는 구절, "출처": "축제 자료" 또는 sources 의 주소 }');
+  근거.forEach((g, i) => {
+    if (!g || !g.내용 || !g.출처) { 틀림(p, `근거[${i}] 에 내용 · 출처가 없다`); return; }
+    if (!본문붙임.includes(붙여(g.내용))) 틀림(p, `근거[${i}] "${g.내용}" 이 본문에 그대로 없다`);
+    if (g.출처 === '축제 자료') { if (!자료글.includes(붙여(g.내용))) 틀림(p, `근거[${i}] "${g.내용}" 은 축제 자료(이름 · 장소)에 없다`); }
+    else if (!출처주소.has(g.출처)) 틀림(p, `근거[${i}] 출처는 '축제 자료' 이거나 이 글 sources 의 주소여야 한다: ${g.출처}`);
+    else 출처근거 += 1;
+  });
+  if (근거.length >= 2 && !출처근거) 틀림(p, '근거 중 하나 이상은 공식 안내(sources)에서 — 축제 소개를 어디서 확인했는지 남긴다');
+
+  /* 날짜 — 축제 기간의 첫날 · 마지막 날, 글 날짜, 출처 근거에 적힌 날짜만 */
+  const 날짜식 = /(?:(\d{4})\s*년\s*)?(?:(\d{1,2})\s*월\s*)?(\d{1,2})\s*일(?!\s*(동안|간|째|정도|가량|이상|이내|전|뒤|후|만에|씩)|\s*\d+\s*(회|번|차|시))/g;
+  const 점날짜식 = /(\d{4})\s*[.\-/]\s*(\d{1,2})\s*[.\-/]\s*(\d{1,2})/g;
+  const 두자리 = (n) => String(n).padStart(2, '0');
+  const 허용 = new Set([f.start, f.end, p.date].filter(Boolean));
+  const 허용월일 = new Set([...허용].map((d) => d.slice(5)));
+  const 날짜뽑기 = (글) => {
+    const 나온 = [];
+    let 월 = null;
+    for (const m of String(글).matchAll(날짜식)) {
+      if (m[2]) 월 = +m[2];
+      if (!월) continue;   // 몇 월인지 모르는 'N일' 은 날짜로 보지 않는다
+      나온.push({ 글: m[0], 년: m[1] ? +m[1] : null, 월일: `${두자리(월)}-${두자리(+m[3])}` });
+    }
+    for (const m of String(글).matchAll(점날짜식)) 나온.push({ 글: m[0], 년: +m[1], 월일: `${두자리(+m[2])}-${두자리(+m[3])}` });
+    return 나온;
+  };
+  근거.filter((g) => g && g.출처 && g.출처 !== '축제 자료' && 출처주소.has(g.출처)).forEach((g) => 날짜뽑기(g.내용).forEach((d) => {
+    허용월일.add(d.월일); if (d.년) 허용.add(`${d.년}-${d.월일}`);
+  }));
+  for (const 문장 of 문장들([p.title, p.description, 본문, ...캡션들].join('\n'))) {
+    for (const d of 날짜뽑기(문장)) {
+      const 맞음 = d.년 ? 허용.has(`${d.년}-${d.월일}`) : 허용월일.has(d.월일);
+      if (!맞음) 틀림(p, `날짜 "${d.글}" — 축제 기간(${f.start} ~ ${f.end}) 첫날 · 마지막 날이 아니다. 공식 안내에서 확인한 날짜면 그 문장을 근거(출처 주소와 함께)에 적는다`);
+    }
+  }
+
+  /* 큰길이 이 축제에 참여했다고 쓰지 않는다 — 현장기록에 있는 행사만 예외 */
+  const 현장기록 = 붙여(JSON.stringify([...지역.values()].map((x) => x.현장기록 || [])));
+  const 참여말 = /(큰길|저희|당사)[^.!?\n]{0,40}(맡|참여|운영|설치|진행|함께)\s*(았|었|했|합니다|하고\s*있|해\s*왔)/;
+  for (const 문장 of 문장들(본문)) {
+    if (참여말.test(문장) && (/(이|이번|올해)\s*(축제|행사)/.test(문장) || (핵심이름.length >= 3 && 붙여(문장).includes(핵심이름)))) {
+      if (!(핵심이름.length >= 3 && 현장기록.includes(핵심이름))) 틀림(p, `큰길이 이 축제에 참여한 것처럼 쓴 문장 — 현장기록에 없는 행사다: "${문장.slice(0, 60)}…"`);
+    }
+  }
+
+  /* 사진 — 우리 행사 사진이다. 그 축제 사진처럼 쓰지 않는다 */
+  for (const im of 글이미지들(p)) {
+    const 정보 = 사진.get(im.path);
+    if (!정보 || 핵심이름.length < 3) continue;
+    if (붙여(`${im.alt} ${im.caption}`).includes(핵심이름) && !붙여(정보.행사).includes(핵심이름)) {
+      틀림(p, `사진 ${im.path} 설명에 축제 이름이 들어갔다 — 이 사진은 '${정보.행사}' 사진이다. 그 축제 사진처럼 쓰지 않는다`);
+    }
+  }
 }
 
 /* 이름만 바꾼 글 */

@@ -3,6 +3,7 @@
  * ──────────────────────────────────────────────────
  *   /blog/               글 목록 (최신순, 24개씩 → /blog/page/2/)
  *   /blog/<지역>/        지역별 모음 (예: /blog/gwangju/)
+ *   /blog/festival/      축제 · 행사 소식 모음 (type:'festival' 글 — _blog/FESTIVAL.md)
  *   /blog/<글주소>/      글 하나
  *
  * 원본은 _blog/ 에 둔다. 밑줄로 시작하는 폴더는 GitHub Pages(Jekyll)가 공개하지 않는다.
@@ -14,6 +15,7 @@
 import { readFileSync, readdirSync, writeFileSync, mkdirSync, rmSync, existsSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { 월일, 우리지역 } from './festival-data.mjs';
 
 const 기본값 = {
   SITE: 'https://xn--wk0bn7yi8h24iszc.com',
@@ -34,11 +36,21 @@ export function 인라인(글) {
 export const 글자만 = (글) => String(글 ?? '').replace(/\*\*(.+?)\*\*/g, '$1').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1');
 export const 날짜글 = (d) => { const m = String(d || '').match(/^(\d{4})-(\d{2})-(\d{2})$/); return m ? `${m[1]}년 ${+m[2]}월 ${+m[3]}일` : String(d || ''); };
 export const 글주소 = (slug) => `/blog/${encodeURIComponent(slug)}/`;
+const 요일 = (d) => '일월화수목금토'[new Date(d + 'T00:00:00Z').getUTCDay()];
+/** 축제 기간 — '2026년 12월 18일(금) ~ 12월 31일(목)' */
+export function 기간글(a, b) {
+  const A = 월일(a), B = 월일(b);
+  if (!A || !B) return `${a} ~ ${b}`;
+  const 앞 = `${A.년}년 ${A.월}월 ${A.일}일(${요일(a)})`;
+  if (a === b) return 앞;
+  return `${앞} ~ ${A.년 === B.년 ? '' : B.년 + '년 '}${B.월}월 ${B.일}일(${요일(b)})`;
+}
 
 export function 지역표(ROOT) {
   const j = JSON.parse(readFileSync(resolve(ROOT, '_blog', 'regions.json'), 'utf8'));
   const 표 = new Map(j.지역.map((r) => [r.slug, r]));
   표.set('common', { slug: 'common', 이름: '행사 준비 공통', 서비스페이지: '', 이동: '', 비중: 0 });
+  표.set('festival', { slug: 'festival', 이름: '축제 · 행사 소식', 서비스페이지: '', 이동: '', 비중: 0 });
   return 표;
 }
 
@@ -113,6 +125,12 @@ figcaption{font-size:.8rem;color:var(--ink-3);margin-top:.5rem;line-height:1.6}
 .points{background:#fff;border:1px solid var(--line);border-radius:1rem;padding:1.05rem 1.25rem;margin:0 0 1.7rem}
 .points b{display:block;font-size:.78rem;letter-spacing:.06em;color:var(--amber-ink);margin-bottom:.4rem}
 .points ul{margin:0;padding-left:1.1rem}.points li{line-height:1.75;margin:.2rem 0}
+.fact{background:#fff;border:1px solid var(--line);border-radius:1rem;padding:1.05rem 1.25rem;margin:0 0 1.7rem}
+.fact>b{display:block;font-size:.78rem;letter-spacing:.06em;color:var(--amber-ink);margin-bottom:.5rem}
+.fact dl{margin:0;display:grid;gap:.4rem}.fact dl div{display:grid;grid-template-columns:5.2rem 1fr;gap:.7rem}
+.fact dt{font-size:.84rem;font-weight:800;color:var(--ink-3);line-height:1.65}.fact dd{margin:0;font-size:.95rem;line-height:1.65}
+.fact dd a{color:var(--amber-ink);font-weight:700;text-underline-offset:3px}.fact p{margin:.7rem 0 0;font-size:.8rem;color:var(--ink-3);line-height:1.65}
+@media (max-width:480px){.fact dl div{grid-template-columns:1fr;gap:0}}
 .toc{border-left:3px solid var(--amber);padding:.15rem 0 .15rem 1rem;margin:0 0 2.2rem}
 .toc b{font-size:.78rem;color:var(--ink-3)}.toc ol{margin:.35rem 0 0;padding-left:1.1rem}.toc li{line-height:1.9}.toc a{text-decoration:none}.toc a:hover{color:var(--amber-ink)}
 .body h2,.faq h2{font-size:1.3rem;line-height:1.42;letter-spacing:-.02em;margin:2.5rem 0 .9rem;font-weight:800;scroll-margin-top:4.5rem;text-wrap:balance}
@@ -257,7 +275,12 @@ ${더넣기}
 
   for (const p of posts) {
     const r = 지역.get(p.region) || { 이름: '', 서비스페이지: '' };
-    const 지역글 = p.region !== 'common';
+    const 축제 = p.type === 'festival' && p.festival ? p.festival : null;   // 축제 · 행사 소식
+    const 지역글 = p.region !== 'common';                                    // 모음 페이지가 있는 글(지역 · 축제)
+    const 실제지역 = 지역글 && !축제;
+    const 이어줄곳 = 축제 ? 지역.get(우리지역(축제.place)) : null;           // 축제 주소가 우리 서비스 지역이면 그 안내 페이지로
+    const 갈래 = 축제 ? '축제 · 행사 소식' : (지역글 ? r.이름 + ' 행사 준비' : '행사 준비');
+    const 장소이름 = 축제 ? 축제.place.replace(/\s*일원$/, '') : '';
     const 경로 = 글주소(p.slug);
     const 분 = Math.max(1, Math.round(본문글(p).length / 500));
     const 관련 = [...posts.filter((o) => o !== p && o.region === p.region),
@@ -267,7 +290,7 @@ ${더넣기}
       { '@type': 'BreadcrumbList', itemListElement: [
         { '@type': 'ListItem', position: 1, name: '홈', item: SITE + '/' },
         { '@type': 'ListItem', position: 2, name: '블로그', item: SITE + '/blog/' },
-        ...(지역글 ? [{ '@type': 'ListItem', position: 3, name: r.이름 + ' 행사 준비', item: `${SITE}/blog/${p.region}/` }] : []),
+        ...(지역글 ? [{ '@type': 'ListItem', position: 3, name: 갈래, item: `${SITE}/blog/${p.region}/` }] : []),
         { '@type': 'ListItem', position: 지역글 ? 4 : 3, name: p.title, item: SITE + 경로 } ] },
       { '@type': 'BlogPosting', '@id': SITE + 경로, headline: p.title, description: p.description,
         image: 글이미지들(p).map((im) => 사진주소(im.path)),
@@ -276,7 +299,12 @@ ${더넣기}
         author: { '@type': 'Organization', name: BRAND, url: SITE + '/' },
         publisher: { '@id': SITE + '/#business' },
         mainEntityOfPage: { '@type': 'WebPage', '@id': SITE + 경로 },
-        ...(지역글 ? { spatialCoverage: { '@type': 'Place', name: `${r.도} ${r.시군}` } } : {}) },
+        ...(실제지역 ? { spatialCoverage: { '@type': 'Place', name: `${r.도} ${r.시군}` } } : {}),
+        ...(축제 ? { about: { '@id': SITE + 경로 + '#event' } } : {}) },
+      ...(축제 ? [{ '@type': 'Event', '@id': SITE + 경로 + '#event', name: 축제.title, startDate: 축제.start, endDate: 축제.end,
+        eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode', eventStatus: 'https://schema.org/EventScheduled',
+        location: { '@type': 'Place', name: 장소이름, address: { '@type': 'PostalAddress', streetAddress: 장소이름, addressCountry: 'KR' } },
+        image: [사진주소(p.cover.path)], description: p.description, url: SITE + 경로 }] : []),
       ...((p.faq || []).length ? [{ '@type': 'FAQPage', '@id': SITE + 경로 + '#faq',
         mainEntity: p.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: 글자만(f.a) } })) }] : []),
     ] };
@@ -285,14 +313,21 @@ ${더넣기}
       더넣기: `<meta property="article:published_time" content="${p.date}">\n${제이슨(ld)}` }) + `
 <div class="crumb"><a href="/">홈</a> › <a href="/blog/">블로그</a>${지역글 ? ` › <a href="/blog/${p.region}/">${esc(r.이름)}</a>` : ''}</div>
 <article class="art">
-  <p class="eyebrow">${esc(지역글 ? r.이름 + ' 행사 준비' : '행사 준비')} · ${esc(날짜글(p.date))}</p>
+  <p class="eyebrow">${esc(갈래)} · ${esc(날짜글(p.date))}</p>
   <h1>${esc(p.title)}</h1>
   <div class="meta">
     ${지역글 ? `<a href="/blog/${p.region}/">${esc(r.이름)} 글 모음</a>` : ''}
     ${r.서비스페이지 ? `<a href="${r.서비스페이지}">${esc(r.이름)} 행사기획 안내</a>` : ''}
+    ${이어줄곳 && 이어줄곳.서비스페이지 ? `<a href="${이어줄곳.서비스페이지}">${esc(이어줄곳.이름)} 행사기획 안내</a>` : ''}
     <span>읽는 시간 약 ${분}분</span>
   </div>
   <p class="lead">${인라인(p.lead)}</p>
+  ${축제 ? `<div class="fact"><b>행사 정보</b><dl>
+    <div><dt>이름</dt><dd>${esc(축제.title)}</dd></div>
+    <div><dt>기간</dt><dd>${esc(기간글(축제.start, 축제.end))}</dd></div>
+    <div><dt>장소</dt><dd>${esc(축제.place)}</dd></div>
+    <div><dt>자세한 안내</dt><dd><a href="${esc(축제.url)}" target="_blank" rel="noopener">대한민국 구석구석(한국관광공사)에서 찾아보기</a></dd></div>
+  </dl><p>한국관광공사 TourAPI 자료 기준(${esc(날짜글(p.date))} 확인). 일정 · 장소는 주최 측 사정으로 바뀔 수 있으니 가기 전에 공식 안내를 확인하세요. 아래 사진은 큰길이벤트기획이 함께한 다른 행사 현장입니다.</p></div>` : ''}
   ${이미지html(p.cover, true)}
   <div class="points"><b>이 글의 요점</b><ul>${p.points.map((x) => `<li>${인라인(x)}</li>`).join('')}</ul></div>
   <nav class="toc" aria-label="목차"><b>목차</b><ol>${p.sections.map((s, i) => `<li><a href="#s${i + 1}">${esc(s.h2)}</a></li>`).join('')}</ol></nav>
@@ -344,10 +379,13 @@ ${관련.length ? `<section class="more"><h2>같이 보면 좋은 글</h2><div c
   const 허브 = [];
   for (const r of 지역.values()) {
     const 목록 = posts.filter((p) => p.region === r.slug);
-    if (r.slug === 'common' && !목록.length) continue;
+    if ((r.slug === 'common' || r.slug === 'festival') && !목록.length) continue;
     const 경로 = `/blog/${r.slug}/`;
-    const 허브제목 = r.slug === 'common' ? '행사 준비 공통 정보' : `${r.이름} 행사 준비 정보`;   // common 은 이름에 이미 '행사 준비' 가 들어 있다
-    const 소개 = r.slug === 'common'
+    const 축제모음 = r.slug === 'festival';
+    const 허브제목 = 축제모음 ? '축제 · 행사 소식' : r.slug === 'common' ? '행사 준비 공통 정보' : `${r.이름} 행사 준비 정보`;   // common 은 이름에 이미 '행사 준비' 가 들어 있다
+    const 소개 = 축제모음
+      ? '광주(옛 광주광역시) · 전남 · 경남 · 전북에서 열리는 축제와 공연 · 행사를 한국관광공사 자료로 확인해 소개합니다. 일정 · 장소는 주최 측 사정으로 바뀔 수 있으니 가기 전에 공식 안내를 확인하세요.'
+      : r.slug === 'common'
       ? '지역과 상관없이 행사 준비에 두루 쓰이는 글입니다.'
       : `${esc(r.이름)}에서 행사를 준비하는 담당자를 위한 글입니다. ${esc(r.이동)}.${r.서비스페이지 ? ` 서비스 안내는 <a href="${r.서비스페이지}">${esc(r.이름)} 행사기획 페이지</a>에 있습니다.` : ''}`;
     const ld = { '@context': 'https://schema.org', '@graph': [
@@ -358,12 +396,12 @@ ${관련.length ? `<section class="more"><h2>같이 보면 좋은 글</h2><div c
       { '@type': 'CollectionPage', '@id': SITE + 경로, name: 허브제목, inLanguage: 'ko',
         hasPart: 목록.map((p) => ({ '@type': 'BlogPosting', headline: p.title, url: SITE + 글주소(p.slug) })) } ] };
     const html = 머리({
-      제목: `${허브제목} — 장소·장비·안전·견적 | ${BRAND}`,
-      설명: r.slug === 'common' ? '지역과 상관없이 행사 준비에 두루 필요한 내용. 장비 규격과 수량, 안전, 견적 항목을 현장 기준으로 정리한 글 모음입니다.' : `${r.이름}에서 행사를 준비할 때 확인할 것들. 천막·음향·무대 같은 장비, 날씨와 안전, 견적과 계약까지 현장 기준으로 정리한 글 모음입니다.`,
+      제목: 축제모음 ? `축제 · 행사 소식 — 광주·전남·경남·전북 축제 일정 | ${BRAND}` : `${허브제목} — 장소·장비·안전·견적 | ${BRAND}`,
+      설명: 축제모음 ? '광주·전남·경남·전북에서 열리는 축제와 공연·행사의 기간과 장소를 한국관광공사 자료로 확인해 정리한 글 모음입니다.' : r.slug === 'common' ? '지역과 상관없이 행사 준비에 두루 필요한 내용. 장비 규격과 수량, 안전, 견적 항목을 현장 기준으로 정리한 글 모음입니다.' : `${r.이름}에서 행사를 준비할 때 확인할 것들. 천막·음향·무대 같은 장비, 날씨와 안전, 견적과 계약까지 현장 기준으로 정리한 글 모음입니다.`,
       경로, 이미지: 목록[0] ? 사진주소(목록[0].cover.path) : 대표이미지, 색인: 목록.length > 0, 더넣기: 제이슨(ld) }) + `
 <div class="crumb wide"><a href="/">홈</a> › <a href="/blog/">블로그</a> › ${esc(r.이름)}</div>
 <main class="wrap">
-  <p class="eyebrow">${r.slug === 'common' ? 'GUIDE' : esc(`${r.도} ${r.시군}`)}</p>
+  <p class="eyebrow">${축제모음 ? 'FESTIVAL' : r.slug === 'common' ? 'GUIDE' : esc(`${r.도} ${r.시군}`)}</p>
   <h1>${esc(허브제목)}</h1>
   <p class="lead" style="max-width:46rem">${소개}</p>
   ${칩(r.slug)}

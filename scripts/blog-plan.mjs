@@ -21,7 +21,7 @@ const 개수 = Number(인자[인자.indexOf('--n') + 1]) || 5;
 
 const 지역들 = JSON.parse(readFileSync(resolve(ROOT, '_blog', 'regions.json'), 'utf8')).지역;
 const 키 = JSON.parse(readFileSync(resolve(ROOT, '_blog', 'keywords.json'), 'utf8'));
-const posts = 글읽기(ROOT);
+const posts = 글읽기(ROOT).filter((p) => p.type !== 'festival');   // 축제 · 행사 소식은 따로 고른다(festival-plan.mjs)
 const 오늘 = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
 const 이번달 = Number(오늘.slice(5, 7));
 const 달더하기 = (n) => ((이번달 - 1 + n) % 12) + 1;
