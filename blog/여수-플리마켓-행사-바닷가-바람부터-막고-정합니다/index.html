@@ -49,6 +49,12 @@ figcaption{font-size:.8rem;color:var(--ink-3);margin-top:.5rem;line-height:1.6}
 .points{background:#fff;border:1px solid var(--line);border-radius:1rem;padding:1.05rem 1.25rem;margin:0 0 1.7rem}
 .points b{display:block;font-size:.78rem;letter-spacing:.06em;color:var(--amber-ink);margin-bottom:.4rem}
 .points ul{margin:0;padding-left:1.1rem}.points li{line-height:1.75;margin:.2rem 0}
+.fact{background:#fff;border:1px solid var(--line);border-radius:1rem;padding:1.05rem 1.25rem;margin:0 0 1.7rem}
+.fact>b{display:block;font-size:.78rem;letter-spacing:.06em;color:var(--amber-ink);margin-bottom:.5rem}
+.fact dl{margin:0;display:grid;gap:.4rem}.fact dl div{display:grid;grid-template-columns:5.2rem 1fr;gap:.7rem}
+.fact dt{font-size:.84rem;font-weight:800;color:var(--ink-3);line-height:1.65}.fact dd{margin:0;font-size:.95rem;line-height:1.65}
+.fact dd a{color:var(--amber-ink);font-weight:700;text-underline-offset:3px}.fact p{margin:.7rem 0 0;font-size:.8rem;color:var(--ink-3);line-height:1.65}
+@media (max-width:480px){.fact dl div{grid-template-columns:1fr;gap:0}}
 .toc{border-left:3px solid var(--amber);padding:.15rem 0 .15rem 1rem;margin:0 0 2.2rem}
 .toc b{font-size:.78rem;color:var(--ink-3)}.toc ol{margin:.35rem 0 0;padding-left:1.1rem}.toc li{line-height:1.9}.toc a{text-decoration:none}.toc a:hover{color:var(--amber-ink)}
 .body h2,.faq h2{font-size:1.3rem;line-height:1.42;letter-spacing:-.02em;margin:2.5rem 0 .9rem;font-weight:800;scroll-margin-top:4.5rem;text-wrap:balance}
@@ -106,9 +112,11 @@ a:focus-visible,summary:focus-visible{outline:2px solid var(--amber);outline-off
   <div class="meta">
     <a href="/blog/yeosu/">여수 글 모음</a>
     <a href="/yeosu/">여수 행사기획 안내</a>
+    
     <span>읽는 시간 약 5분</span>
   </div>
   <p class="lead">여수 플리마켓 행사는 구경하는 관광객 동선과 셀러 동선을 먼저 나눠야 합니다. 여수는 바닷가 관광지가 많아 지나가다 들르는 사람이 섞이기 쉽고, 해안 쪽 자리라면 천막과 전원도 바람 · 염분을 먼저 따져야 합니다. 여수에서 플리마켓 · 장터 행사를 맡은 담당자를 위해 동선부터 전원까지 순서대로 정리했습니다.</p>
+  
   <figure class="cover">
     <img src="https://cdn.jsdelivr.net/gh/brizymedia/keungil-event@photos/photos/festival/018.jpg" alt="해질녘 야외 무대에 LED 화면과 스피커, 무대 위에 사람이 서 있는 모습" fetchpriority="high" decoding="async" width="1600" height="900">
     <figcaption>제2회 남도마을 한가위 축제 및 노래자랑 — 해질녘 야외 무대 LED와 스피커입니다.</figcaption>

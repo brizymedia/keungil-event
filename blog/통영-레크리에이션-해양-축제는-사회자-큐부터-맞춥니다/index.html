@@ -49,6 +49,12 @@ figcaption{font-size:.8rem;color:var(--ink-3);margin-top:.5rem;line-height:1.6}
 .points{background:#fff;border:1px solid var(--line);border-radius:1rem;padding:1.05rem 1.25rem;margin:0 0 1.7rem}
 .points b{display:block;font-size:.78rem;letter-spacing:.06em;color:var(--amber-ink);margin-bottom:.4rem}
 .points ul{margin:0;padding-left:1.1rem}.points li{line-height:1.75;margin:.2rem 0}
+.fact{background:#fff;border:1px solid var(--line);border-radius:1rem;padding:1.05rem 1.25rem;margin:0 0 1.7rem}
+.fact>b{display:block;font-size:.78rem;letter-spacing:.06em;color:var(--amber-ink);margin-bottom:.5rem}
+.fact dl{margin:0;display:grid;gap:.4rem}.fact dl div{display:grid;grid-template-columns:5.2rem 1fr;gap:.7rem}
+.fact dt{font-size:.84rem;font-weight:800;color:var(--ink-3);line-height:1.65}.fact dd{margin:0;font-size:.95rem;line-height:1.65}
+.fact dd a{color:var(--amber-ink);font-weight:700;text-underline-offset:3px}.fact p{margin:.7rem 0 0;font-size:.8rem;color:var(--ink-3);line-height:1.65}
+@media (max-width:480px){.fact dl div{grid-template-columns:1fr;gap:0}}
 .toc{border-left:3px solid var(--amber);padding:.15rem 0 .15rem 1rem;margin:0 0 2.2rem}
 .toc b{font-size:.78rem;color:var(--ink-3)}.toc ol{margin:.35rem 0 0;padding-left:1.1rem}.toc li{line-height:1.9}.toc a{text-decoration:none}.toc a:hover{color:var(--amber-ink)}
 .body h2,.faq h2{font-size:1.3rem;line-height:1.42;letter-spacing:-.02em;margin:2.5rem 0 .9rem;font-weight:800;scroll-margin-top:4.5rem;text-wrap:balance}
@@ -106,9 +112,11 @@ a:focus-visible,summary:focus-visible{outline:2px solid var(--amber);outline-off
   <div class="meta">
     <a href="/blog/tongyeong/">통영 글 모음</a>
     <a href="/tongyeong/">통영 행사기획 안내</a>
+    
     <span>읽는 시간 약 5분</span>
   </div>
   <p class="lead">통영 레크리에이션은 해양 · 항만 축제 무대인지, 기관 행사 의전인지, 워크숍인지부터 정해야 사회자 역할이 뒤따라 정해집니다. 통영(강구안 · 도남관광지 · 미륵도 · 동피랑 등)은 해양 · 항만 축제 무대와 공연 · 버스킹 운영, 기관 행사 의전 · 중계가 두루 열리는 지역이라 사회자가 맞출 큐도 그만큼 다양합니다. 이 글은 통영에서 레크리에이션 · 사회자를 정하는 담당자를 위해 순서를 정리했습니다.</p>
+  
   <figure class="cover">
     <img src="https://cdn.jsdelivr.net/gh/brizymedia/keungil-event@photos/photos/sports/017.jpg" alt="체육관에서 진행요원과 팀별로 모인 참가자들의 모습" fetchpriority="high" decoding="async" width="1600" height="900">
     <figcaption>실내 명랑운동회 — 체육관에서 진행요원과 팀별 참가자들의 모습입니다.</figcaption>
@@ -157,17 +165,17 @@ a:focus-visible,summary:focus-visible{outline:2px solid var(--amber);outline-off
     <div style="display:flex;gap:.5rem;flex-wrap:wrap;"><a class="btn" href="/quote.html">자동 견적서</a><a class="btn ghost" href="tel:1533-7295">1533-7295</a></div>
   </div>
 </article>
-<section class="more"><h2>같이 보면 좋은 글</h2><div class="cards"><a class="card" href="/blog/%ED%86%B5%EC%98%81-%EC%B6%95%EC%A0%9C-%EB%8C%80%ED%96%89-%ED%95%B4%EC%96%91-%ED%95%AD%EB%A7%8C-%EC%B6%95%EC%A0%9C%ED%98%95%EA%B3%BC-%EA%B8%B0%EA%B4%80-%ED%96%89%EC%82%AC%ED%98%95%EC%9C%BC%EB%A1%9C-%EB%82%98%EB%88%95%EB%8B%88%EB%8B%A4/">
+<section class="more"><h2>같이 보면 좋은 글</h2><div class="cards"><a class="card" href="/blog/%ED%86%B5%EC%98%81-%EA%B2%BD%EB%A1%9C%EC%9E%94%EC%B9%98-%EC%97%B0%ED%9A%8C%EC%9E%A5%ED%98%95%EA%B3%BC-%EA%B2%BD%EB%A1%9C%EB%8B%B9-%EB%A7%88%EB%8B%B9%ED%98%95%EC%9C%BC%EB%A1%9C-%EB%82%98%EB%88%95%EB%8B%88%EB%8B%A4/">
+      <img src="https://cdn.jsdelivr.net/gh/brizymedia/keungil-event@photos/photos/ceremony/002.jpg" alt="연회장 무대에서 색소폰과 키보드 축하 공연이 있고 원탁이 배치된 모습" loading="lazy" decoding="async" width="800" height="500">
+      <div class="in"><div class="r">통영 · 2026년 12월 1일</div><div class="t">통영 경로잔치 — 연회장형과 경로당 마당형으로 나눕니다</div><div class="s">통영 경로잔치를 실내 연회장형과 야외 경로당 마당형으로 나눠, 음향 · 전원과 공연 순서를 준비하는 방법을 정리했습니다. 담당자 체크리스트 포함.</div></div>
+    </a>
+<a class="card" href="/blog/%ED%86%B5%EC%98%81-%ED%96%89%EC%82%AC-%ED%98%84%EC%88%98%EB%A7%89-%ED%95%B4%EC%95%88-%EB%B0%94%EB%9E%8C%EB%B6%80%ED%84%B0-%EA%B3%A0%EC%A0%95-%EB%B0%A9%EB%B2%95%EC%9D%84-%EC%A0%95%ED%95%A9%EB%8B%88%EB%8B%A4/">
+      <img src="https://cdn.jsdelivr.net/gh/brizymedia/keungil-event@photos/photos/ceremony/20261107-g133-002.jpg" alt="야외무대에 현수막이 걸리고 연단과 객석 뒷모습이 보이는 모습" loading="lazy" decoding="async" width="800" height="500">
+      <div class="in"><div class="r">통영 · 2026년 12월 1일</div><div class="t">통영 행사 현수막 — 해안 바람부터 고정 방법을 정합니다</div><div class="s">통영 행사 현수막을 해양 · 항만 축제형과 기관 행사형으로 나눠, 바람 · 염분과 전날 세팅 일정에 맞춰 준비하는 순서를 정리했습니다. 체크리스트 포함.</div></div>
+    </a>
+<a class="card" href="/blog/%ED%86%B5%EC%98%81-%EC%B6%95%EC%A0%9C-%EB%8C%80%ED%96%89-%ED%95%B4%EC%96%91-%ED%95%AD%EB%A7%8C-%EC%B6%95%EC%A0%9C%ED%98%95%EA%B3%BC-%EA%B8%B0%EA%B4%80-%ED%96%89%EC%82%AC%ED%98%95%EC%9C%BC%EB%A1%9C-%EB%82%98%EB%88%95%EB%8B%88%EB%8B%A4/">
       <img src="https://cdn.jsdelivr.net/gh/brizymedia/keungil-event@photos/photos/conference/017.jpg" alt="회의장 전경에 ㄷ자 테이블과 깃발, 스크린, 음향 콘솔이 보이는 모습" loading="lazy" decoding="async" width="800" height="500">
       <div class="in"><div class="r">통영 · 2026년 11월 30일</div><div class="t">통영 축제 대행 — 해양 · 항만 축제형과 기관 행사형으로 나눕니다</div><div class="s">통영에서 지역축제를 대행 맡길 담당자를 위한 글입니다. 통영 축제 대행은 해양 · 항만 축제형인지 기관 행사형인지로 나눠 전날 세팅과 전원 계획, 의전 · 중계 구성을 정리했습니다.</div></div>
-    </a>
-<a class="card" href="/blog/%ED%86%B5%EC%98%81-%EB%AC%B4%EB%8C%80%EC%A1%B0%EB%AA%85-%EB%8C%80%EC%97%AC-%EA%B3%B5%EC%97%B0%ED%98%95%EA%B3%BC-%EA%B8%B0%EA%B4%80-%ED%96%89%EC%82%AC%ED%98%95%EC%9C%BC%EB%A1%9C-%EB%82%98%EB%88%95%EB%8B%88%EB%8B%A4/">
-      <img src="https://cdn.jsdelivr.net/gh/brizymedia/keungil-event@photos/photos/groundbreaking/009.jpg" alt="레드카펫이 깔린 야외 무대 위에 무빙헤드 조명이 보이는 모습" loading="lazy" decoding="async" width="800" height="500">
-      <div class="in"><div class="r">통영 · 2026년 11월 29일</div><div class="t">통영 무대조명 대여 — 공연형과 기관 행사형으로 나눕니다</div><div class="s">통영에서 무대조명을 대여하려는 담당자를 위해 통영 무대조명 대여를 공연 · 버스킹형과 기관 행사 의전형으로 나눠 준비할 점을 정리했습니다.</div></div>
-    </a>
-<a class="card" href="/blog/%ED%86%B5%EC%98%81-%EC%9B%8C%ED%81%AC%EC%88%8D-%ED%96%89%EC%82%AC-%ED%95%B4%EC%95%88-%EC%95%BC%EC%99%B8%ED%98%95%EA%B3%BC-%EC%8B%A4%EB%82%B4-%EC%97%B0%ED%9A%8C%EC%9E%A5%ED%98%95%EC%9C%BC%EB%A1%9C-%EB%82%98%EB%88%95%EB%8B%88%EB%8B%A4/">
-      <img src="https://cdn.jsdelivr.net/gh/brizymedia/keungil-event@photos/photos/conference/021.jpg" alt="회의장 전경에 ㄷ자 테이블과 깃발, 스크린, 음향 콘솔이 보이는 모습" loading="lazy" decoding="async" width="800" height="500">
-      <div class="in"><div class="r">통영 · 2026년 11월 28일</div><div class="t">통영 워크숍 행사 — 해안 야외형과 실내 연회장형으로 나눕니다</div><div class="s">통영에서 워크숍 · 단합대회를 준비하는 기업 담당자를 위해 통영 워크숍 행사를 모이는 인원 규모와 장소 형태로 나눠 음향 · 전원 구성을 정리했습니다.</div></div>
     </a></div></section>
 <footer class="foot">
   <div>큰길이벤트기획 · 주식회사 브리지미디어 · 대표 김동길 · 사업자등록번호 813-81-02252</div>

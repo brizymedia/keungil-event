@@ -49,6 +49,12 @@ figcaption{font-size:.8rem;color:var(--ink-3);margin-top:.5rem;line-height:1.6}
 .points{background:#fff;border:1px solid var(--line);border-radius:1rem;padding:1.05rem 1.25rem;margin:0 0 1.7rem}
 .points b{display:block;font-size:.78rem;letter-spacing:.06em;color:var(--amber-ink);margin-bottom:.4rem}
 .points ul{margin:0;padding-left:1.1rem}.points li{line-height:1.75;margin:.2rem 0}
+.fact{background:#fff;border:1px solid var(--line);border-radius:1rem;padding:1.05rem 1.25rem;margin:0 0 1.7rem}
+.fact>b{display:block;font-size:.78rem;letter-spacing:.06em;color:var(--amber-ink);margin-bottom:.5rem}
+.fact dl{margin:0;display:grid;gap:.4rem}.fact dl div{display:grid;grid-template-columns:5.2rem 1fr;gap:.7rem}
+.fact dt{font-size:.84rem;font-weight:800;color:var(--ink-3);line-height:1.65}.fact dd{margin:0;font-size:.95rem;line-height:1.65}
+.fact dd a{color:var(--amber-ink);font-weight:700;text-underline-offset:3px}.fact p{margin:.7rem 0 0;font-size:.8rem;color:var(--ink-3);line-height:1.65}
+@media (max-width:480px){.fact dl div{grid-template-columns:1fr;gap:0}}
 .toc{border-left:3px solid var(--amber);padding:.15rem 0 .15rem 1rem;margin:0 0 2.2rem}
 .toc b{font-size:.78rem;color:var(--ink-3)}.toc ol{margin:.35rem 0 0;padding-left:1.1rem}.toc li{line-height:1.9}.toc a{text-decoration:none}.toc a:hover{color:var(--amber-ink)}
 .body h2,.faq h2{font-size:1.3rem;line-height:1.42;letter-spacing:-.02em;margin:2.5rem 0 .9rem;font-weight:800;scroll-margin-top:4.5rem;text-wrap:balance}
@@ -106,9 +112,11 @@ a:focus-visible,summary:focus-visible{outline:2px solid var(--amber);outline-off
   <div class="meta">
     <a href="/blog/suncheon/">순천 글 모음</a>
     <a href="/suncheon/">순천 행사기획 안내</a>
+    
     <span>읽는 시간 약 5분</span>
   </div>
   <p class="lead">순천 경로잔치는 읍면동 단위로 모이는 큰 잔치인지, 경로당 단위로 모이는 작은 잔치인지부터 나눠야 자리 수와 음향 규모가 어긋나지 않습니다. 두 규모는 동선과 전원 준비가 다르기 때문입니다. 순천에서 경로잔치 · 효잔치를 맡은 담당자를 위해 규모별로 준비할 것을 정리했습니다.</p>
+  
   <figure class="cover">
     <img src="https://cdn.jsdelivr.net/gh/brizymedia/keungil-event@photos/photos/school/028.jpg" alt="학교 운동장에 세운 야외 무대와 현수막, 천막, 모여 있는 관객이 보이는 모습" fetchpriority="high" decoding="async" width="1600" height="900">
     <figcaption>순천이수초등학교 어울 한마당(순천) — 운동장 야외 무대와 천막입니다.</figcaption>

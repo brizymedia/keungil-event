@@ -49,6 +49,12 @@ figcaption{font-size:.8rem;color:var(--ink-3);margin-top:.5rem;line-height:1.6}
 .points{background:#fff;border:1px solid var(--line);border-radius:1rem;padding:1.05rem 1.25rem;margin:0 0 1.7rem}
 .points b{display:block;font-size:.78rem;letter-spacing:.06em;color:var(--amber-ink);margin-bottom:.4rem}
 .points ul{margin:0;padding-left:1.1rem}.points li{line-height:1.75;margin:.2rem 0}
+.fact{background:#fff;border:1px solid var(--line);border-radius:1rem;padding:1.05rem 1.25rem;margin:0 0 1.7rem}
+.fact>b{display:block;font-size:.78rem;letter-spacing:.06em;color:var(--amber-ink);margin-bottom:.5rem}
+.fact dl{margin:0;display:grid;gap:.4rem}.fact dl div{display:grid;grid-template-columns:5.2rem 1fr;gap:.7rem}
+.fact dt{font-size:.84rem;font-weight:800;color:var(--ink-3);line-height:1.65}.fact dd{margin:0;font-size:.95rem;line-height:1.65}
+.fact dd a{color:var(--amber-ink);font-weight:700;text-underline-offset:3px}.fact p{margin:.7rem 0 0;font-size:.8rem;color:var(--ink-3);line-height:1.65}
+@media (max-width:480px){.fact dl div{grid-template-columns:1fr;gap:0}}
 .toc{border-left:3px solid var(--amber);padding:.15rem 0 .15rem 1rem;margin:0 0 2.2rem}
 .toc b{font-size:.78rem;color:var(--ink-3)}.toc ol{margin:.35rem 0 0;padding-left:1.1rem}.toc li{line-height:1.9}.toc a{text-decoration:none}.toc a:hover{color:var(--amber-ink)}
 .body h2,.faq h2{font-size:1.3rem;line-height:1.42;letter-spacing:-.02em;margin:2.5rem 0 .9rem;font-weight:800;scroll-margin-top:4.5rem;text-wrap:balance}
@@ -106,9 +112,11 @@ a:focus-visible,summary:focus-visible{outline:2px solid var(--amber);outline-off
   <div class="meta">
     <a href="/blog/gwangju/">광주 글 모음</a>
     <a href="/gwangju/">광주 행사기획 안내</a>
+    
     <span>읽는 시간 약 5분</span>
   </div>
   <p class="lead">광주 해맞이 행사는 해 뜨는 시각이 곧 마감 시각입니다. 공연이 아무리 좋아도 해가 뜬 뒤에 소리가 나오면 의미가 없으니, 일출 시각에서 거꾸로 세팅 시간표를 짜는 것이 준비의 시작입니다. 경기도 광주시가 아닌 전남광주통합특별시 광주, 곧 옛 광주광역시(동구·서구·남구·북구·광산구)에서 1월 1일 새벽 행사를 맡은 담당자를 위해 시간표와 장비 준비, 안전 기준을 정리했습니다.</p>
+  
   <figure class="cover">
     <img src="https://cdn.jsdelivr.net/gh/brizymedia/keungil-event@photos/photos/festival/014.jpg" alt="새벽 야외 무대의 LED 화면 앞에서 무대 인사를 하는 모습" fetchpriority="high" decoding="async" width="1600" height="900">
     <figcaption>2026 고흥 남열해돋이해수욕장 해맞이 행사(고흥) — 새벽 무대 LED 앞 무대 인사입니다.</figcaption>
