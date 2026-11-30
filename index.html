@@ -295,6 +295,71 @@
     #plan-lb .cl{ top:1rem;right:1rem;width:2.2rem;height:2.2rem;font-size:1.1rem; }
     #plan-lb .num{ position:absolute;bottom:1rem;left:50%;transform:translateX(-50%);font-size:.8rem;color:#B9B3C2; }
 
+    /* ── 행사 제안서 (홍보용 사본 — 금액은 「비공개」로 바꿔 찍은 쪽 그림) ── */
+    .prop-grid{ display:grid;grid-template-columns:2.5fr 1fr 1fr;gap:1.6rem 1.25rem;align-items:start; }
+    .prop{ display:flex;flex-direction:column;gap:.9rem;padding:0;border:none;background:none;text-align:left;
+           font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent; }
+    .prop-cover{ position:relative;display:block;border-radius:4px;overflow:hidden;background:#16141C;
+                 box-shadow:0 1px 2px rgba(22,20,28,.08),0 14px 30px -14px rgba(22,20,28,.38);
+                 transition:transform .45s cubic-bezier(.16,1,.3,1),box-shadow .45s cubic-bezier(.16,1,.3,1); }
+    .prop:not(.wide) .prop-cover{ box-shadow:5px 5px 0 -1px #FFFFFF,5px 5px 0 0 rgba(22,20,28,.12),
+                                  0 1px 2px rgba(22,20,28,.08),0 14px 30px -14px rgba(22,20,28,.38); }
+    .prop-cover img{ display:block;width:100%;height:auto; }
+    .prop:hover .prop-cover,.prop:focus-visible .prop-cover{ transform:translateY(-4px); }
+    .prop:focus-visible{ outline:none; }
+    .prop:focus-visible .prop-cover{ outline:2px solid var(--amber);outline-offset:3px; }
+    .prop-flip{ position:absolute;right:.65rem;bottom:.65rem;display:inline-flex;align-items:center;gap:.3rem;
+                padding:.38rem .7rem;border-radius:999px;background:rgba(11,10,16,.78);backdrop-filter:blur(6px);
+                color:#fff;font-size:.7rem;font-weight:700;letter-spacing:.01em;font-variant-numeric:tabular-nums; }
+    .prop-cap .k{ display:block;font-size:.72rem;font-weight:800;letter-spacing:.04em;color:var(--amber-ink);margin-bottom:.35rem; }
+    .prop-cap b{ display:block;font-size:.98rem;font-weight:800;letter-spacing:-.015em;line-height:1.45;color:var(--fg);text-wrap:balance; }
+    .prop-cap .m{ display:block;font-size:.78rem;line-height:1.6;color:var(--fg-3);margin-top:.3rem; }
+    .prop-how{ align-self:stretch;display:flex;flex-direction:column;justify-content:center;gap:1.05rem;padding:2rem 2.2rem;
+               background:var(--card);border:1px solid var(--card-line);border-radius:4px;box-shadow:var(--shadow); }
+    .prop-how .ph-k{ font-size:.74rem;font-weight:800;letter-spacing:.06em;color:var(--amber-ink); }
+    .prop-how h3{ font-size:clamp(1.2rem,2vw,1.5rem);font-weight:800;letter-spacing:-.02em;line-height:1.35;text-wrap:balance; }
+    .prop-how ul{ list-style:none;margin:0;padding:0;display:grid;gap:.7rem; }
+    .prop-how li{ display:grid;grid-template-columns:8.2rem 1fr;gap:.8rem;align-items:baseline;
+                  padding-bottom:.7rem;border-bottom:1px solid var(--line); }
+    .prop-how li:last-child{ border-bottom:none;padding-bottom:0; }
+    .prop-how li b{ font-size:.9rem;font-weight:800; }
+    .prop-how li span{ font-size:.86rem;line-height:1.65;color:var(--fg-2); }
+    .prop-btns{ display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.3rem; }
+    .prop-note{ font-size:.76rem;line-height:1.6;color:var(--fg-3); }
+    @media (max-width:900px){
+      .prop-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .prop.wide,.prop-how{ grid-column:1 / -1; }
+    }
+    @media (max-width:560px){
+      .prop-grid{ gap:1.4rem .85rem; }
+      .prop-cap b{ font-size:.9rem; }
+      .prop-cap .m{ display:none; }
+      .prop-how{ padding:1.6rem 1.35rem; }
+      .prop-how li{ grid-template-columns:1fr;gap:.15rem; }
+    }
+
+    /* 제안서 넘겨보기 */
+    #prop-lb{ display:none;position:fixed;inset:0;z-index:300;background:rgba(10,9,14,.94);backdrop-filter:blur(8px);
+              flex-direction:column;align-items:center;justify-content:center;gap:.8rem;padding:3.6rem 1rem 1.2rem; }
+    #prop-lb.on{ display:flex; }
+    #prop-lb img{ max-width:min(94vw,1100px);max-height:calc(100vh - 7.6rem);max-height:calc(100dvh - 7.6rem);
+                  object-fit:contain;border-radius:3px;background:#fff;box-shadow:0 30px 60px -24px rgba(0,0,0,.7); }
+    #prop-lb .bar{ position:absolute;top:0;left:0;right:0;height:3.4rem;padding:0 3.8rem;display:flex;align-items:center;
+                   justify-content:center;gap:.75rem;color:#E9E5EE;font-size:.86rem; }
+    #prop-lb .bar b{ font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap; }
+    #prop-lb .bar span{ color:#B9B3C2;font-variant-numeric:tabular-nums;white-space:nowrap; }
+    #prop-lb .foot{ font-size:.78rem;color:#9C96A6;text-align:center; }
+    #prop-lb .foot button{ background:none;border:none;color:var(--amber-2);font:inherit;font-weight:700;cursor:pointer;
+                           text-decoration:underline;text-underline-offset:3px; }
+    #prop-lb .rnd{ position:absolute;background:rgba(255,255,255,.1);border:none;color:#fff;border-radius:50%;
+                   cursor:pointer;display:flex;align-items:center;justify-content:center;font-family:inherit; }
+    #prop-lb .rnd:hover{ background:rgba(255,255,255,.2); }
+    #prop-lb .pv{ left:1rem;top:50%;transform:translateY(-50%);width:2.75rem;height:2.75rem;font-size:1.4rem; }
+    #prop-lb .nx{ right:1rem;top:50%;transform:translateY(-50%);width:2.75rem;height:2.75rem;font-size:1.4rem; }
+    #prop-lb .cl{ top:.6rem;right:1rem;width:2.2rem;height:2.2rem;font-size:1.1rem; }
+    @media (max-width:560px){ #prop-lb .pv,#prop-lb .nx{ top:auto;bottom:.7rem;transform:none;width:2.4rem;height:2.4rem; }
+                              #prop-lb{ padding-bottom:3.6rem; } }
+
     /* ── 포트폴리오 사진 → 해당 갤러리로 ── */
     .portfolio-img{ display:block;text-decoration:none;cursor:pointer; }
     .portfolio-img img{ transform:scale(var(--zoom,1));transition:transform .7s ease; }
@@ -635,6 +700,7 @@
     <a href="#services">서비스</a>
     <a href="#gear">보유장비</a>
     <a href="#record">행사약력</a>
+    <a href="#proposals">제안서</a>
     <a href="#gallery">갤러리</a>
     <a href="/blog/">블로그</a>
     <a href="/life/">생활정보</a>
@@ -981,7 +1047,7 @@
 
     <div class="gear-grid reveal">
       <div class="gear">
-        <div class="ph"><span class="no">1</span><img src="gear-sound.jpg" alt="FBT 이태리 라인어레이 스피커 25K — 큰길이벤트기획 보유 음향장비" loading="lazy" decoding="async"></div>
+        <div class="ph"><span class="no">1</span><img src="gear-sound.jpg" alt="FBT 라인어레이 스피커와 DICOLOR LED 케이스 — 2026 충청 미래경제 포럼 현장, 큰길이벤트기획 보유 음향장비" loading="lazy" decoding="async"></div>
         <div class="bd"><h3>FBT 이태리 명품 라인어레이 25K</h3><p>수만 명 규모 야외 축제까지 커버하는 이태리 FBT 라인어레이. 2018년부터 DB TECHNOLOGY 시스템과 함께 운영합니다.</p></div>
       </div>
       <div class="gear">
@@ -989,11 +1055,11 @@
         <div class="bd"><h3>무선 마이크 40채널</h3><p>슈어(SHURE), 젠하이저(SENNHEISER) 등 무선 40채널 보유. 다자 토론, 시상식, 대형 축제에서 동시 운용이 가능합니다.</p></div>
       </div>
       <div class="gear">
-        <div class="ph"><span class="no">3</span><img src="gear-light.jpg" alt="행사용 특수조명 빔·아우라·스트로브 — 큰길이벤트기획 보유 조명장비" loading="lazy" decoding="async"></div>
+        <div class="ph"><span class="no">3</span><img src="gear-light.jpg" alt="야외무대 빔 조명 연출 — 제56차 전남지구JC회원대회, 큰길이벤트기획 보유 특수조명" loading="lazy" decoding="async"></div>
         <div class="bd"><h3>행사용 특수조명</h3><p>빔, 아우라, 스트로브 등 무대 연출용 특수조명. 2023년 조명 사업 시작 이후 직접 구축했습니다.</p></div>
       </div>
       <div class="gear">
-        <div class="ph"><span class="no">4</span><img src="gear-led.jpg" alt="DICOLOR 3.9mm 고화질 LED 전광판 400인치 — 큰길이벤트기획 보유" loading="lazy" decoding="async"></div>
+        <div class="ph"><span class="no">4</span><img src="gear-led.jpg" alt="LED 전광판과 트러스 조명 — 제56차 전남지구JC회원대회 무대, 큰길이벤트기획 보유 LED 영상장비" loading="lazy" decoding="async"></div>
         <div class="bd"><h3>DICOLOR 3.9mm 고화질 LED 400"</h3><p>픽셀피치 3.9mm 고화질 LED 전광판 400인치. 2025년 LED영상 사업 시작과 함께 도입해 실내외 모두 운용합니다.</p></div>
       </div>
       <div class="gear">
@@ -1001,7 +1067,7 @@
         <div class="bd"><h3>영상 카메라 3대 · 4K 스위쳐</h3><p>다중 카메라 현장 중계와 4K 스위칭. 행사 스케치 영상, 드론 촬영, 유튜브·줌 실시간 송출까지 직접 진행합니다.</p></div>
       </div>
       <div class="gear">
-        <div class="ph"><span class="no">6</span><img src="gear-stage.jpg" alt="무대·발전기 100K·캠핑의자·캠핑조명 — 큰길이벤트기획 보유 행사장비" loading="lazy" decoding="async"></div>
+        <div class="ph"><span class="no">6</span><img src="gear-stage.jpg" alt="트러스 게이트와 야외무대 — 2026 스포츠 가치데이 페스티벌, 큰길이벤트기획 무대 구조물" loading="lazy" decoding="async"></div>
         <div class="bd"><h3>무대 · 발전기 100K · 캠핑 장비</h3><p>조립식 무대와 트러스, 100K 발전기, 대형 천막과 캠핑의자·캠핑조명까지. 전원이 없는 야외 현장도 문제없습니다.</p></div>
       </div>
     </div>
@@ -1255,6 +1321,156 @@
     if (e.key === 'ArrowLeft')  열기(지금 - 1);
     if (e.key === 'ArrowRight') 열기(지금 + 1);
   });
+})();
+</script>
+
+<!-- ══════════════════════════════════════════════════
+     PROPOSALS — 행사 제안서 (홍보용 사본: 쪽 그림은 proposals/<이름>/pNN.webp, 금액은 「비공개」)
+══════════════════════════════════════════════════ -->
+<section id="proposals" class="sec-light" style="padding:7rem 1.5rem 6rem;border-top:1px solid var(--line);">
+  <div style="max-width:80rem;margin:0 auto;">
+
+    <div class="reveal" style="margin-bottom:3rem;">
+      <div class="section-eyebrow">Proposals</div>
+      <h2 class="sec-title" style="margin-bottom:1rem;">행사 제안서</h2>
+      <p class="t2" style="font-size:1.1rem;max-width:60ch;line-height:1.8;">제안서는 행사마다 새로 씁니다. 행사의 목적을 한 줄로 정리하고 <strong style="color:var(--fg);font-weight:700;">배치도 · 진행표 · 장비와 인력 · 안전 계획</strong>까지 한 권에 담습니다. 표지를 누르면 안쪽을 넘겨 보실 수 있습니다.</p>
+    </div>
+
+    <div class="reveal prop-grid">
+      <button type="button" class="prop wide" data-prop="wando-arboretum" data-n="12" data-title="국립완도난대수목원 기공식 운영 제안서">
+        <span class="prop-cover">
+          <img src="proposals/wando-arboretum/cover.webp" alt="국립완도난대수목원 기공식 운영 제안서 표지 — 큰길이벤트기획" width="960" height="540" loading="lazy" decoding="async">
+          <span class="prop-flip"><iconify-icon icon="solar:book-2-bold" style="font-size:13px;"></iconify-icon> 12장 넘겨보기</span>
+        </span>
+        <span class="prop-cap"><span class="k">기공식 · 공공기관</span><b>국립완도난대수목원 기공식 운영 제안서</b><span class="m">컨셉 · 배치 · 무대 시스템 · 퍼포먼스 · 안전 계획</span></span>
+      </button>
+      <button type="button" class="prop" data-prop="anniversary10" data-n="7" data-title="창립 10주년 기념행사 기획 제안서">
+        <span class="prop-cover">
+          <img src="proposals/anniversary10/cover.webp" alt="창립 10주년 기념식 · 기공식 기획 제안서 표지 — 큰길이벤트기획" width="560" height="792" loading="lazy" decoding="async">
+          <span class="prop-flip"><iconify-icon icon="solar:book-2-bold" style="font-size:13px;"></iconify-icon> 7쪽 넘겨보기</span>
+        </span>
+        <span class="prop-cap"><span class="k">창립 기념식 · 기공식</span><b>창립 10주년 기념행사 기획 제안서</b><span class="m">1부 기공식 · 2부 기념식 · 3부 축하연</span></span>
+      </button>
+      <button type="button" class="prop" data-prop="yeonggwang-orchestra" data-n="7" data-title="영광초 학생 오케스트라 공연 제안서">
+        <span class="prop-cover">
+          <img src="proposals/yeonggwang-orchestra/cover.webp" alt="영광초등학교 학생 오케스트라 공연 무대 · 음향 제안서 표지 — 큰길이벤트기획" width="560" height="792" loading="lazy" decoding="async">
+          <span class="prop-flip"><iconify-icon icon="solar:book-2-bold" style="font-size:13px;"></iconify-icon> 7쪽 넘겨보기</span>
+        </span>
+        <span class="prop-cap"><span class="k">학교 공연 · 무대 음향</span><b>영광초 학생 오케스트라 공연 제안서</b><span class="m">무대 확장 · 지휘자 단상 · 수음 음향</span></span>
+      </button>
+      <div class="prop-how">
+        <div class="ph-k">제안서에 담는 것</div>
+        <h3>읽는 분이 그대로 결재하실 수 있게 씁니다</h3>
+        <ul>
+          <li><b>목적과 컨셉</b><span>행사가 끝난 뒤 남길 장면을 한 줄로 정합니다</span></li>
+          <li><b>배치도 · 3D 시안</b><span>무대 · 객석 · 동선을 실제 치수로 그립니다</span></li>
+          <li><b>분 단위 진행표</b><span>사회 · 영상 · 조명 · 특수효과 신호까지 맞춥니다</span></li>
+          <li><b>장비 · 인력 구성</b><span>직접 보유한 장비 기준이라 그대로 설치됩니다</span></li>
+          <li><b>안전 · 일정 · 실적</b><span>날씨 · 전기 · 철수까지 미리 정해 둡니다</span></li>
+        </ul>
+        <div class="prop-btns">
+          <button type="button" onclick="openInquiryModal()" class="btn-primary" style="padding:.8rem 1.5rem;font-size:.9rem;font-family:inherit;border:none;cursor:pointer;">
+            <iconify-icon icon="solar:document-add-bold" style="font-size:17px;"></iconify-icon> 우리 행사 제안서 요청
+          </button>
+          <a href="quote.html" class="btn-ghost" style="padding:.8rem 1.4rem;font-size:.9rem;">견적 먼저 보기</a>
+        </div>
+        <p class="prop-note">공개용 사본이라 금액은 「비공개」로 바꿔 두었습니다.</p>
+      </div>
+      <button type="button" class="prop" data-prop="haenam-bugil" data-n="5" data-title="해남 북일면 화합한마당 제안서">
+        <span class="prop-cover">
+          <img src="proposals/haenam-bugil/cover.webp" alt="해남 북일면 화합한마당 행사 제안서 표지 — 큰길이벤트기획" width="560" height="792" loading="lazy" decoding="async">
+          <span class="prop-flip"><iconify-icon icon="solar:book-2-bold" style="font-size:13px;"></iconify-icon> 5쪽 넘겨보기</span>
+        </span>
+        <span class="prop-cap"><span class="k">마을 잔치 · 지자체</span><b>해남 북일면 화합한마당 제안서</b><span class="m">진행표 · 공간 배치 · 준비 일정</span></span>
+      </button>
+      <button type="button" class="prop" data-prop="yulchon-yearend" data-n="4" data-title="CGN 율촌전력 송년 워크숍 제안서">
+        <span class="prop-cover">
+          <img src="proposals/yulchon-yearend/cover.webp" alt="CGN 율촌전력 송년 워크숍 제안서 표지 — 큰길이벤트기획" width="560" height="792" loading="lazy" decoding="async">
+          <span class="prop-flip"><iconify-icon icon="solar:book-2-bold" style="font-size:13px;"></iconify-icon> 4쪽 넘겨보기</span>
+        </span>
+        <span class="prop-cap"><span class="k">기업 송년회 · 워크숍</span><b>CGN 율촌전력 송년 워크숍 제안서</b><span class="m">게임 라운드 · LED 무대 · 진행</span></span>
+      </button>
+    </div>
+
+  </div>
+</section>
+
+<!-- 제안서 넘겨보기 -->
+<div id="prop-lb" aria-hidden="true" role="dialog" aria-label="제안서 미리보기">
+  <div class="bar"><b id="prop-lb-title"></b><span id="prop-lb-num"></span></div>
+  <button type="button" class="rnd pv" id="prop-lb-prev" aria-label="이전 쪽">‹</button>
+  <img id="prop-lb-img" src="" alt="">
+  <div class="foot">금액은 「비공개」로 바꾼 공개용 사본입니다 · <button type="button" id="prop-lb-ask">우리 행사 제안서 요청</button></div>
+  <button type="button" class="rnd nx" id="prop-lb-next" aria-label="다음 쪽">›</button>
+  <button type="button" class="rnd cl" id="prop-lb-x" aria-label="닫기">✕</button>
+</div>
+
+<script>
+/* 행사 제안서 넘겨보기 — 카드의 data-prop 폴더에서 p01.webp 부터 data-n 장까지.
+   폰 뒤로가기로 사이트가 닫히지 않게 열 때 기록을 하나 쌓고, 뒤로가기는 창 닫기로 받는다 */
+(function () {
+  const 카드 = Array.from(document.querySelectorAll('#proposals .prop'));
+  const 창 = document.getElementById('prop-lb');
+  if (!카드.length || !창) return;
+  const 그림 = document.getElementById('prop-lb-img');
+  const 제목 = document.getElementById('prop-lb-title');
+  const 쪽 = document.getElementById('prop-lb-num');
+  const 닫기단추 = document.getElementById('prop-lb-x');
+  let 지금 = null, 몇 = 0, 쌓음 = false;
+
+  const 주소 = (k) => 'proposals/' + 지금.dataset.prop + '/p' + String(k + 1).padStart(2, '0') + '.webp';
+  function 보이기(k) {
+    const 전체 = +지금.dataset.n;
+    몇 = (k + 전체) % 전체;
+    그림.src = 주소(몇);
+    그림.alt = 지금.dataset.title + ' ' + (몇 + 1) + '쪽';
+    쪽.textContent = (몇 + 1) + ' / ' + 전체;
+    new Image().src = 주소((몇 + 1) % 전체);   /* 다음 쪽은 미리 받아 둔다 */
+  }
+  function 열기(b) {
+    지금 = b;
+    제목.textContent = b.dataset.title;
+    보이기(0);
+    창.classList.add('on');
+    창.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    if (!쌓음) { history.pushState({ 제안서: 1 }, ''); 쌓음 = true; }
+    닫기단추.focus({ preventScroll: true });
+  }
+  function 닫기(뒤로가기로) {
+    if (!창.classList.contains('on')) return;
+    창.classList.remove('on');
+    창.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    if (쌓음) { 쌓음 = false; if (!뒤로가기로) history.back(); }
+    if (지금) 지금.focus({ preventScroll: true });
+  }
+
+  카드.forEach((b) => b.addEventListener('click', () => 열기(b)));
+  창.addEventListener('click', (e) => { if (e.target === 창) 닫기(); });
+  닫기단추.addEventListener('click', () => 닫기());
+  document.getElementById('prop-lb-prev').addEventListener('click', () => 보이기(몇 - 1));
+  document.getElementById('prop-lb-next').addEventListener('click', () => 보이기(몇 + 1));
+  document.getElementById('prop-lb-ask').addEventListener('click', () => {
+    닫기();
+    if (typeof openInquiryModal === 'function') setTimeout(openInquiryModal, 60);
+  });
+  window.addEventListener('popstate', () => 닫기(true));
+  document.addEventListener('keydown', (e) => {
+    if (!창.classList.contains('on')) return;
+    if (e.key === 'Escape')     닫기();
+    if (e.key === 'ArrowLeft')  보이기(몇 - 1);
+    if (e.key === 'ArrowRight') 보이기(몇 + 1);
+  });
+  /* 폰은 옆으로 밀어서 넘긴다 (두 손가락 확대는 건드리지 않음) */
+  let x0 = null;
+  창.addEventListener('touchstart', (e) => { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+  창.addEventListener('touchend', (e) => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0;
+    x0 = null;
+    if (Math.abs(dx) > 50) 보이기(몇 + (dx < 0 ? 1 : -1));
+  }, { passive: true });
 })();
 </script>
 
@@ -1581,6 +1797,7 @@
       <a href="company.html" class="nav-link">회사소개</a>
       <a href="#gear" class="nav-link">보유장비</a>
       <a href="#record" class="nav-link">행사약력</a>
+      <a href="#proposals" class="nav-link">제안서</a>
       <a href="#gallery" class="nav-link">갤러리</a>
       <a href="/blog/" class="nav-link">블로그</a>
       <a href="/life/" class="nav-link">생활정보</a>
