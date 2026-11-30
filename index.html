@@ -296,7 +296,9 @@
     #plan-lb .num{ position:absolute;bottom:1rem;left:50%;transform:translateX(-50%);font-size:.8rem;color:#B9B3C2; }
 
     /* ── 행사 제안서 (홍보용 사본 — 금액은 「비공개」로 바꿔 찍은 쪽 그림) ── */
-    .prop-grid{ display:grid;grid-template-columns:2.5fr 1fr 1fr;gap:1.6rem 1.25rem;align-items:start; }
+    .prop-grid{ display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:1.6rem 1.25rem;align-items:start; }
+    .prop-grid > .prop{ grid-column:span 2; }
+    .prop-grid > .prop.wide{ grid-column:span 5; }
     .prop{ display:flex;flex-direction:column;gap:.9rem;padding:0;border:none;background:none;text-align:left;
            font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent; }
     .prop-cover{ position:relative;display:block;border-radius:4px;overflow:hidden;background:#16141C;
@@ -314,7 +316,7 @@
     .prop-cap .k{ display:block;font-size:.72rem;font-weight:800;letter-spacing:.04em;color:var(--amber-ink);margin-bottom:.35rem; }
     .prop-cap b{ display:block;font-size:.98rem;font-weight:800;letter-spacing:-.015em;line-height:1.45;color:var(--fg);text-wrap:balance; }
     .prop-cap .m{ display:block;font-size:.78rem;line-height:1.6;color:var(--fg-3);margin-top:.3rem; }
-    .prop-how{ align-self:stretch;display:flex;flex-direction:column;justify-content:center;gap:1.05rem;padding:2rem 2.2rem;
+    .prop-how{ grid-column:1 / -1;display:flex;flex-direction:column;justify-content:center;gap:1.05rem;padding:2rem 2.2rem;
                background:var(--card);border:1px solid var(--card-line);border-radius:4px;box-shadow:var(--shadow); }
     .prop-how .ph-k{ font-size:.74rem;font-weight:800;letter-spacing:.06em;color:var(--amber-ink); }
     .prop-how h3{ font-size:clamp(1.2rem,2vw,1.5rem);font-weight:800;letter-spacing:-.02em;line-height:1.35;text-wrap:balance; }
@@ -326,9 +328,22 @@
     .prop-how li span{ font-size:.86rem;line-height:1.65;color:var(--fg-2); }
     .prop-btns{ display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.3rem; }
     .prop-note{ font-size:.76rem;line-height:1.6;color:var(--fg-3); }
+    /* 넓은 화면: 맨 아래 한 줄 전체 — 왼쪽 제목 · 단추, 오른쪽 목록 */
+    @media (min-width:901px){
+      .prop-how{ display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);
+                 grid-template-rows:1fr auto auto auto auto 1fr;
+                 grid-template-areas:". list" "k list" "h list" "btns list" "note list" ". list";
+                 column-gap:clamp(2rem,5vw,4.5rem);row-gap:1rem;padding:2.4rem 2.8rem; }
+      .prop-how .ph-k{ grid-area:k; }
+      .prop-how h3{ grid-area:h; }
+      .prop-how ul{ grid-area:list;align-self:center; }
+      .prop-how .prop-btns{ grid-area:btns; }
+      .prop-how .prop-note{ grid-area:note; }
+    }
     @media (max-width:900px){
       .prop-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); }
-      .prop.wide,.prop-how{ grid-column:1 / -1; }
+      .prop-grid > .prop{ grid-column:auto; }
+      .prop-grid > .prop.wide{ grid-column:1 / -1; }
     }
     @media (max-width:560px){
       .prop-grid{ gap:1.4rem .85rem; }
@@ -1358,6 +1373,27 @@
         </span>
         <span class="prop-cap"><span class="k">학교 공연 · 무대 음향</span><b>영광초 학생 오케스트라 공연 제안서</b><span class="m">무대 확장 · 지휘자 단상 · 수음 음향</span></span>
       </button>
+      <button type="button" class="prop" data-prop="haenam-bugil" data-n="5" data-title="해남 북일면 화합한마당 제안서">
+        <span class="prop-cover">
+          <img src="proposals/haenam-bugil/cover.webp" alt="해남 북일면 화합한마당 행사 제안서 표지 — 큰길이벤트기획" width="560" height="792" loading="lazy" decoding="async">
+          <span class="prop-flip"><iconify-icon icon="solar:book-2-bold" style="font-size:13px;"></iconify-icon> 5쪽 넘겨보기</span>
+        </span>
+        <span class="prop-cap"><span class="k">마을 잔치 · 지자체</span><b>해남 북일면 화합한마당 제안서</b><span class="m">진행표 · 공간 배치 · 준비 일정</span></span>
+      </button>
+      <button type="button" class="prop" data-prop="yulchon-yearend" data-n="4" data-title="CGN 율촌전력 송년 워크숍 제안서">
+        <span class="prop-cover">
+          <img src="proposals/yulchon-yearend/cover.webp" alt="CGN 율촌전력 송년 워크숍 제안서 표지 — 큰길이벤트기획" width="560" height="792" loading="lazy" decoding="async">
+          <span class="prop-flip"><iconify-icon icon="solar:book-2-bold" style="font-size:13px;"></iconify-icon> 4쪽 넘겨보기</span>
+        </span>
+        <span class="prop-cap"><span class="k">기업 송년회 · 워크숍</span><b>CGN 율촌전력 송년 워크숍 제안서</b><span class="m">게임 라운드 · LED 무대 · 진행</span></span>
+      </button>
+      <button type="button" class="prop wide" data-prop="happymore-yearend" data-n="9" data-title="행복모아 송년회 운영 제안서">
+        <span class="prop-cover">
+          <img src="proposals/happymore-yearend/cover.webp" alt="2026 행복모아 송년회 운영 제안서 표지 — 이천 · 청주 두 사업장" width="960" height="540" loading="lazy" decoding="async">
+          <span class="prop-flip"><iconify-icon icon="solar:book-2-bold" style="font-size:13px;"></iconify-icon> 9장 넘겨보기</span>
+        </span>
+        <span class="prop-cap"><span class="k">기업 송년회 · 두 사업장</span><b>행복모아 송년회 운영 제안서</b><span class="m">이천 · 청주 692명 · 안심 설계 · 진행표 · 안전 동선</span></span>
+      </button>
       <div class="prop-how">
         <div class="ph-k">제안서에 담는 것</div>
         <h3>읽는 분이 그대로 결재하실 수 있게 씁니다</h3>
@@ -1376,20 +1412,6 @@
         </div>
         <p class="prop-note">공개용 사본이라 금액은 「비공개」로 바꿔 두었습니다.</p>
       </div>
-      <button type="button" class="prop" data-prop="haenam-bugil" data-n="5" data-title="해남 북일면 화합한마당 제안서">
-        <span class="prop-cover">
-          <img src="proposals/haenam-bugil/cover.webp" alt="해남 북일면 화합한마당 행사 제안서 표지 — 큰길이벤트기획" width="560" height="792" loading="lazy" decoding="async">
-          <span class="prop-flip"><iconify-icon icon="solar:book-2-bold" style="font-size:13px;"></iconify-icon> 5쪽 넘겨보기</span>
-        </span>
-        <span class="prop-cap"><span class="k">마을 잔치 · 지자체</span><b>해남 북일면 화합한마당 제안서</b><span class="m">진행표 · 공간 배치 · 준비 일정</span></span>
-      </button>
-      <button type="button" class="prop" data-prop="yulchon-yearend" data-n="4" data-title="CGN 율촌전력 송년 워크숍 제안서">
-        <span class="prop-cover">
-          <img src="proposals/yulchon-yearend/cover.webp" alt="CGN 율촌전력 송년 워크숍 제안서 표지 — 큰길이벤트기획" width="560" height="792" loading="lazy" decoding="async">
-          <span class="prop-flip"><iconify-icon icon="solar:book-2-bold" style="font-size:13px;"></iconify-icon> 4쪽 넘겨보기</span>
-        </span>
-        <span class="prop-cap"><span class="k">기업 송년회 · 워크숍</span><b>CGN 율촌전력 송년 워크숍 제안서</b><span class="m">게임 라운드 · LED 무대 · 진행</span></span>
-      </button>
     </div>
 
   </div>
