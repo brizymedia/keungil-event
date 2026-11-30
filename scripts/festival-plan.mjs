@@ -11,7 +11,7 @@
  *   - 아직 안 끝났고(끝나는 날 ≥ 오늘), 60일 안에 시작한다. 이미 시작했으면 3일 이상 남은 것만
  *   - 기간이 92일을 넘는 연중 사업(「○○ 방문의 해」 같은 것)은 뺀다
  *   - 이미 소개한 축제(같은 uid · 같은 시작일)는 뺀다
- *   - 우리 서비스 지역(광양 · 순천 · 여수 · 광주 …) 주소가 먼저, 그다음 빨리 시작하는 순
+ *   - 우리 서비스 지역(광양 · 순천 · 여수 · 광주 …) 주소가 먼저, 그다음 전남 · 광주 → 경남 → 전북, 같으면 빨리 시작하는 순
  */
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -39,7 +39,10 @@ for (const x of 자료.목록) {
   if (쓴것.has(`${x.uid}|${x.start_date}`)) { 뺀것.이미씀++; continue; }
   후보.push({ ...x, 우리: 우리지역(x.place) });
 }
-후보.sort((a, b) => (a.우리 ? 0 : 1) - (b.우리 ? 0 : 1) || (a.start_date < b.start_date ? -1 : a.start_date > b.start_date ? 1 : 0) || a.title.localeCompare(b.title));
+/* 우리 서비스 지역 → 본사(광양 · 순천)에 가까운 시도(전남 · 광주 → 경남 → 전북) → 빨리 시작하는 순 */
+const 가까움 = { 전남: 1, 광주: 1, 경남: 2, 전북: 3 };
+const 순위 = (x) => (x.우리 ? 0 : 가까움[x.region] || 9);
+후보.sort((a, b) => 순위(a) - 순위(b) || (a.start_date < b.start_date ? -1 : a.start_date > b.start_date ? 1 : 0) || a.title.localeCompare(b.title));
 const 고른것 = 후보.slice(0, 개수);
 
 const 요약 = {
