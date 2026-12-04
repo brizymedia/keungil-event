@@ -797,7 +797,7 @@
   </url>
   <url>
     <loc>https://xn--wk0bn7yi8h24iszc.com/blog/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
@@ -863,9 +863,18 @@
   </url>
   <url>
     <loc>https://xn--wk0bn7yi8h24iszc.com/blog/festival/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://xn--wk0bn7yi8h24iszc.com/blog/%EB%B6%80%EC%95%88-%EC%84%A4%EC%88%AD%EC%96%B4%EC%B6%95%EC%A0%9C-%EC%9D%BC%EC%A0%95-%EC%9E%A5%EC%86%8C-%EA%B0%80%EA%B8%B0-%EC%A0%84-%ED%99%95%EC%9D%B8/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://cdn.jsdelivr.net/gh/brizymedia/keungil-event@photos/photos/busking/20261109-g134-001.jpg</image:loc><image:title>초록 천막 아래 데크 무대와 파란 업라이트 조명, 스피커가 보이는 모습</image:title><image:caption></image:caption></image:image>
+    <image:image><image:loc>https://cdn.jsdelivr.net/gh/brizymedia/keungil-event@photos/photos/festival/20261124-g142-002.jpg</image:loc><image:title>삼각대 위 PTZ 카메라와 LED 무대, 라인어레이 스피커가 보이는 모습</image:title><image:caption></image:caption></image:image>
+    <image:image><image:loc>https://cdn.jsdelivr.net/gh/brizymedia/keungil-event@photos/photos/ceremony/20261107-g133-003.jpg</image:loc><image:title>천막 아래 음향 운영석과 무선 안테나, 무대 앞 스피커가 보이는 모습</image:title><image:caption></image:caption></image:image>
   </url>
   <url>
     <loc>https://xn--wk0bn7yi8h24iszc.com/blog/%EC%9D%B5%EC%82%B0-%ED%81%AC%EB%A6%AC%EC%8A%A4%EB%A7%88%EC%8A%A4-%EB%A7%88%EC%BC%93-%EC%9D%BC%EC%A0%95-%EC%9E%A5%EC%86%8C-%ED%99%95%EC%9D%B8%ED%95%98%EA%B8%B0/</loc>
