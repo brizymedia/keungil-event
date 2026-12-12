@@ -797,7 +797,7 @@
   </url>
   <url>
     <loc>https://xn--wk0bn7yi8h24iszc.com/blog/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
@@ -863,9 +863,18 @@
   </url>
   <url>
     <loc>https://xn--wk0bn7yi8h24iszc.com/blog/festival/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://xn--wk0bn7yi8h24iszc.com/blog/%EC%A0%84%EC%A3%BC%EC%A0%9C%EC%95%BC%EC%B6%95%EC%A0%9C-%EC%9D%BC%EC%A0%95-%EC%9E%A5%EC%86%8C-%EA%B0%80%EA%B8%B0-%EC%A0%84-%ED%99%95%EC%9D%B8/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://cdn.jsdelivr.net/gh/brizymedia/keungil-event@photos/photos/festival/012.jpg</image:loc><image:title>야외 무대 LED 화면 앞 객석을 가득 채운 관객</image:title><image:caption></image:caption></image:image>
+    <image:image><image:loc>https://cdn.jsdelivr.net/gh/brizymedia/keungil-event@photos/photos/festival/014.jpg</image:loc><image:title>새벽 야외 무대 LED 화면 앞에서 인사하는 출연자</image:title><image:caption></image:caption></image:image>
+    <image:image><image:loc>https://cdn.jsdelivr.net/gh/brizymedia/keungil-event@photos/photos/busking/006.jpg</image:loc><image:title>밤 야외 무대에서 밴드가 공연하고 뒤에 음향 장비 트럭이 보이는 모습</image:title><image:caption></image:caption></image:image>
   </url>
   <url>
     <loc>https://xn--wk0bn7yi8h24iszc.com/blog/%EB%B6%80%EC%95%88-%EC%84%A4%EC%88%AD%EC%96%B4%EC%B6%95%EC%A0%9C-%EC%9D%BC%EC%A0%95-%EC%9E%A5%EC%86%8C-%EA%B0%80%EA%B8%B0-%EC%A0%84-%ED%99%95%EC%9D%B8/</loc>
