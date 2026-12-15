@@ -435,6 +435,22 @@
         <iconify-icon icon="solar:shield-user-bold" style="font-size:19px;"></iconify-icon>
         관리자 모드
       </div>
+      <div id="auto-line" style="display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .7rem;margin-top:.7rem;padding:.65rem .8rem;
+                                 border-radius:.75rem;background:rgba(0,0,0,.24);border:1px solid rgba(245,158,11,.22);">
+        <iconify-icon icon="solar:diskette-bold" style="font-size:17px;color:#FCD34D;flex:none;"></iconify-icon>
+        <span id="auto-state" style="flex:1;min-width:12rem;font-size:.84rem;color:#e4e4e7;line-height:1.6;">자동 저장 켜짐</span>
+        <span style="display:flex;gap:.4rem;flex:none;">
+          <button type="button" class="btn-ghost" id="auto-box" style="padding:.45rem .8rem;font-size:.8rem;">
+            <iconify-icon icon="solar:folder-with-files-bold" style="font-size:15px;color:#FBBF24;"></iconify-icon> 보낸 견적서함</button>
+          <button type="button" class="btn-ghost" id="auto-new" style="padding:.45rem .8rem;font-size:.8rem;">
+            <iconify-icon icon="solar:document-add-bold" style="font-size:15px;color:#FBBF24;"></iconify-icon> 새 견적서</button>
+        </span>
+      </div>
+      <div id="auto-dup" hidden style="display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .7rem;margin-top:.55rem;padding:.65rem .8rem;
+                                 border-radius:.75rem;background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.3);">
+        <span style="flex:1;min-width:12rem;font-size:.84rem;color:#d4d4d8;line-height:1.6;">이 문의로 이미 고쳐 둔 견적서가 있습니다 — <b id="auto-dup-n" style="color:#86EFAC;"></b></span>
+        <button type="button" class="btn-ghost" id="auto-dup-open" style="padding:.45rem .8rem;font-size:.8rem;flex:none;">그 견적서 열기</button>
+      </div>
       <p style="color:#d4d4d8;font-size:.88rem;line-height:1.8;margin-top:.6rem;">
         단가와 항목을 확정한 뒤 아래 <strong style="color:#FCD34D;">「고객에게 견적서 발송」</strong> 을 누르시면
         표로 짜인 견적서가 복사됩니다. 메일 쓰기 창에 <strong style="color:#fff;">붙여넣기(Ctrl+V)</strong> 하고
@@ -614,7 +630,7 @@
       </button>
       <button type="button" class="btn-ghost" id="btn-box" style="padding:.85rem 1.5rem;font-size:.9rem;">
         <iconify-icon icon="solar:folder-with-files-bold" style="font-size:18px;color:#FBBF24;"></iconify-icon>
-        견적서 저장함<span id="box-count" style="color:#71717a;font-weight:600;"></span>
+        <span id="btn-box-label">견적서 저장함</span><span id="box-count" style="color:#71717a;font-weight:600;"></span>
       </button>
       <button type="button" class="btn-primary" id="btn-send" style="padding:.85rem 2rem;font-size:.95rem;">
         <iconify-icon icon="solar:plain-bold" style="font-size:18px;"></iconify-icon>
@@ -688,17 +704,24 @@
                             max-height:88vh;overflow:auto;border:1px solid rgba(245,158,11,.28);">
     <div style="display:flex;align-items:center;gap:.5rem;font-size:1.05rem;font-weight:800;">
       <iconify-icon icon="solar:folder-with-files-bold" style="font-size:21px;color:#FCD34D;"></iconify-icon>
-      견적서 저장함
+      <span id="box-title">견적서 저장함</span>
     </div>
-    <p style="margin-top:.7rem;font-size:.84rem;color:#a1a1aa;line-height:1.8;">
+    <p id="box-intro" style="margin-top:.7rem;font-size:.84rem;color:#a1a1aa;line-height:1.8;">
       만든 견적서를 담아둡니다. 나중에 불러와서 고쳐 쓰시면 됩니다.
     </p>
 
-    <button type="button" class="btn-primary" id="box-save"
-            style="width:100%;margin-top:1rem;padding:.9rem 1rem;font-size:.95rem;justify-content:center;">
-      <iconify-icon icon="solar:diskette-bold" style="font-size:18px;"></iconify-icon>
-      지금 이 견적서 담기
-    </button>
+    <div style="display:flex;gap:.6rem;margin-top:1rem;">
+      <button type="button" class="btn-primary" id="box-save"
+              style="flex:1;padding:.9rem 1rem;font-size:.95rem;justify-content:center;">
+        <iconify-icon icon="solar:diskette-bold" style="font-size:18px;"></iconify-icon>
+        <span id="box-save-label">지금 이 견적서 담기</span>
+      </button>
+      <button type="button" class="btn-ghost" id="box-new" hidden
+              style="padding:.9rem 1rem;font-size:.9rem;justify-content:center;">
+        <iconify-icon icon="solar:document-add-bold" style="font-size:18px;color:#FBBF24;"></iconify-icon>
+        새 견적서
+      </button>
+    </div>
 
     <div id="box-sync" hidden
          style="margin-top:.9rem;display:flex;align-items:center;gap:.7rem;padding:.75rem .9rem;
@@ -875,6 +898,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
 let rows = [];
 let seq  = 0;
+/* 보낸 견적서함 — 지금 화면 견적서의 고정 번호(n) · 보낸 시각(s) · 처음 연 문의의 지문(o). encodeState 에 같이 들어간다 */
+let 견적번호 = '', 보낸때 = 0, 원본지문 = '';
+let 기준내용 = '', 지난코드 = '', 저장한때 = 0;   // 연 직후 내용(고쳐야 저장) · 견적서함에 마지막으로 넣은 코드 · 그 시각
 
 const $  = (s) => document.querySelector(s);
 const won = (n) => n.toLocaleString('ko-KR') + ' 원';
@@ -1152,7 +1178,7 @@ const unb64u = (s) => {
   return decodeURIComponent(escape(atob(t)));
 };
 
-function encodeState() {
+function 상태만들기() {
   const i = INFO.map((k) => $('#q-' + k).value.trim());
   while (i.length && !i[i.length - 1]) i.pop();
 
@@ -1172,14 +1198,29 @@ function encodeState() {
   const t = +String($('#s-total-ov').value).replace(/[^0-9]/g, '') || 0;
   if (t) state.t = t;
   if (vatMode() === '포함') state.x = 'p';
+  return state;
+}
+function encodeState() {
+  const state = 상태만들기();
+  /* 견적서함 표시 — 견적 내용을 푸는 견적풀기(quote-catalog.js)는 이 칸들을 보지 않는다 */
+  if (견적번호) state.n = 견적번호;
+  if (보낸때)   state.s = 보낸때;
+  if (원본지문) state.o = 원본지문;
   return b64u(JSON.stringify(state));
 }
+/* 고쳤는지 볼 때는 번호 · 보낸 시각을 뺀 내용만 견준다 */
+const 내용만 = () => JSON.stringify(상태만들기());
 
 function decodeState(str) {
   try {
     /* 푸는 규칙은 quote-catalog.js 에 둔다 — 행사 일정 화면도 같은 것으로 읽는다 */
     const d = 견적풀기(str);
     if (!d) return false;
+    const 표시 = (() => { try { return JSON.parse(unb64u(str)); } catch (e) { return {}; } })();
+    견적번호 = typeof 표시.n === 'string' ? 표시.n.slice(0, 24) : '';
+    보낸때   = +표시.s || 0;
+    /* 번호 없는 코드(손님 문의) — 처음 열었을 때의 지문을 남겨, 같은 문의를 또 열면 고쳐 둔 견적서를 알려 준다 */
+    원본지문 = typeof 표시.o === 'string' ? 표시.o.slice(0, 16) : (IS_ADMIN && !견적번호 ? 지문(String(str)) : '');
     INFO.forEach((k) => { if (d.정보[k]) $('#q-' + k).value = d.정보[k]; });
     rows = d.줄.map((r) => Object.assign({ key: ++seq }, r));
     document.querySelectorAll('#catalog input[data-id]').forEach((cb) => { cb.checked = false; });
@@ -1199,6 +1240,7 @@ function saveHash() {
   clearTimeout(saveTimer);
   saveTimer = setTimeout(() => {
     history.replaceState(null, '', location.pathname + location.search + '#q=' + encodeState());
+    if (IS_ADMIN) 자동저장예약();
   }, 400);
 }
 
@@ -1432,10 +1474,12 @@ function toast(msg) {
 
 $('#btn-print').addEventListener('click', () => {
   if (!rows.length) { toast('견적 항목을 먼저 선택해 주세요'); return; }
+  if (IS_ADMIN) 자동저장('인쇄');
   window.print();
 });
 
 $('#btn-link').addEventListener('click', async () => {
+  if (IS_ADMIN) 자동저장('보냄');   // 링크로 보내는 것도 보낸 것 — 견적서함에 「보냄」
   const url = quoteURL(false);
   try {
     await navigator.clipboard.writeText(url);
@@ -1593,6 +1637,7 @@ async function 고객발송() {
     $('#q-email').focus();
     return;
   }
+  자동저장('보냄');   // 견적서함에 「보냄」 — 메일 속 견적서 링크에도 번호가 들어간다
   const 복사됨 = await copyRich(견적HTML(), 고객메일텍스트());
   openSendModal(복사됨);
 }
@@ -1733,16 +1778,21 @@ $('#admin-clip').addEventListener('click', async () => {
   견적서불러오기(내용.trim());
 });
 
-/* ── 견적서 저장함 ────────────────────────────────────────────────
-   만든 견적서를 이 기기에만 담아둔다. 서버로는 아무것도 나가지 않는다.
-   담는 것은 encodeState() 가 만드는 짧은 코드 하나뿐이라, 불러오면 그대로 되살아난다. */
+/* ── 견적서함 ────────────────────────────────────────────────
+   만든 견적서를 담아둔다. 담는 것은 encodeState() 가 만드는 짧은 코드 하나 — 불러오면 그대로 되살아난다.
+   관리자 모드(형님)에서는 「보낸 견적서함」이 된다:
+     · 고치면 1초쯤 뒤 저절로 저장된다(「담기」를 누를 필요가 없다)
+     · 「고객에게 견적서 발송」 · 「견적서 링크 복사」를 누르면 「보냄」 시각이 찍힌다
+     · 견적서마다 고정 번호(n, 예: Q261215-4KF)가 코드 안에 들어 있어, 열어서 고쳐도 같은 자리에 저장된다
+   계약 서버의 보관함은 코드로만 구별한다 — 그래서 고친 뒤에는 새 코드를 올리고 바로 전 코드를 뺀다.
+   (보낸 메일에서 모아 온 옛 판은 서버에 남을 수 있지만, 목록은 번호마다 가장 새것 하나만 보여 준다) */
 const 저장키 = 'keungil-quote-box-v1';
-const 저장한도 = 50;
+const 대기키 = 'keungil-quote-box-wait';   // 서버에 아직 못 올린 것 — 다음에 다시 올린다
+const 저장한도 = 300;
 
 /* ── 폰 · PC 같이 보기 ────────────────────────────────────
-   목록만 계약 서버에 함께 둔다. 견적서 자체는 여전히 서버에 없다 —
-   담기는 것은 주소에 들어가는 짧은 코드 하나뿐이다.
-   암호는 이 기기에만 저장한다. 코드에는 적지 않는다. */
+   목록을 계약 서버에 함께 둔다. 견적서 자체는 주소에 들어가는 짧은 코드 하나다.
+   암호는 이 기기에만 저장한다(관리자 잠금과 같은 열쇠). 코드에는 적지 않는다. */
 const 보관서버 = 'https://script.google.com/macros/s/AKfycbwgO5RyEllYeUuugmr9r4wuLjJv8FX02onvcK9JSmejs_nb0J7YrhyL5tN4p_ruS061/exec';
 const 열쇠키   = 'keungil-quote-box-pw';
 let 맞춘때 = 0;
@@ -1761,12 +1811,66 @@ async function 보관서버부르기(action, 더) {
   return j;
 }
 
-/* 서버가 돌려준 목록을 이 기기에도 그대로 둔다 (인터넷이 없을 때 보여 줄 것) */
+/* 코드 속 번호(n) · 보낸 시각(s) · 처음 연 문의의 지문(o) */
+function 코드속(코드) {
+  try {
+    const s = JSON.parse(unb64u(코드));
+    return { n: typeof s.n === 'string' ? s.n : '', s: +s.s || 0, o: typeof s.o === 'string' ? s.o : '' };
+  } catch (e) { return { n: '', s: 0, o: '' }; }
+}
+const 묶음열쇠 = (q) => { const n = 코드속(q.코드).n; return n ? 'n:' + n : 'c:' + q.코드; };
+
+/* 짧은 지문 — 같은 문의 메일을 두 번 열었는지 알아보는 데만 쓴다 */
+function 지문(s) {
+  let h = 2166136261;
+  for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return (h >>> 0).toString(36);
+}
+
+function 저장목록() {
+  try {
+    const v = JSON.parse(localStorage.getItem(저장키) || '[]');
+    return Array.isArray(v) ? v : [];
+  } catch (e) { return []; }
+}
+function 저장목록쓰기(목록) {
+  const 정리 = 목록.filter((q) => q && q.코드).sort((a, b) => (+b.때 || 0) - (+a.때 || 0)).slice(0, 저장한도);
+  try { localStorage.setItem(저장키, JSON.stringify(정리)); return true; }
+  catch (e) { return false; }
+}
+function 대기목록() {
+  try { const v = JSON.parse(localStorage.getItem(대기키) || '[]'); return Array.isArray(v) ? v : []; }
+  catch (e) { return []; }
+}
+function 대기쓰기(v) {
+  try { if (v.length) localStorage.setItem(대기키, JSON.stringify(v)); else localStorage.removeItem(대기키); } catch (e) {}
+}
+
+/* 번호마다 가장 새것 하나만 (번호 없는 옛 견적서는 코드마다 하나) */
+function 묶은목록() {
+  const 본 = new Set(), 결과 = [];
+  저장목록().slice().sort((a, b) => (+b.때 || 0) - (+a.때 || 0)).forEach((q) => {
+    const 속 = 코드속(q.코드);
+    const 열쇠 = 속.n ? 'n:' + 속.n : 'c:' + q.코드;
+    if (본.has(열쇠)) return;
+    본.add(열쇠);
+    결과.push(Object.assign({}, q, { 번호: 속.n, 보냄: 속.s, 지문: 속.o }));
+  });
+  return 결과;
+}
+
+/* 서버가 돌려준 목록을 이 기기에도 둔다 — 아직 못 올린 것은 그 위에 얹는다 */
 function 서버목록받기(j) {
-  저장목록쓰기(Array.isArray(j.목록) ? j.목록 : []);
+  let 목록 = Array.isArray(j.목록) ? j.목록.slice() : [];
+  대기목록().forEach((w) => {
+    if (!w || !w.항목) return;
+    목록 = 목록.filter((q) => q.코드 !== w.항목.코드 && (w.뺄 || []).indexOf(q.코드) < 0);
+    목록.unshift(w.항목);
+  });
+  저장목록쓰기(목록);
   맞춘때 = Date.now();
   저장개수표시();
-  저장함그리기();
+  if (!$('#box-modal').hidden) 저장함그리기();
   맞춤표시('켬');
 }
 
@@ -1807,20 +1911,8 @@ async function 맞추기(올릴목록) {
   }
 }
 
-function 저장목록() {
-  try {
-    const v = JSON.parse(localStorage.getItem(저장키) || '[]');
-    return Array.isArray(v) ? v : [];
-  } catch (e) { return []; }
-}
-
-function 저장목록쓰기(목록) {
-  try { localStorage.setItem(저장키, JSON.stringify(목록.slice(0, 저장한도))); return true; }
-  catch (e) { return false; }
-}
-
 function 저장개수표시() {
-  const n = 저장목록().length;
+  const n = 묶은목록().length;
   $('#box-count').textContent = n ? ' ' + n : '';
 }
 
@@ -1832,23 +1924,33 @@ function 담은때(t) {
          ' ' + 두자리(d.getHours()) + ':' + 두자리(d.getMinutes());
 }
 
-function 견적서담기() {
-  const 코드 = encodeState();
-  const 목록 = 저장목록();
-  const 이미 = 목록.findIndex((q) => q.코드 === 코드);
-  목록.unshift({
+/* 지금 화면의 견적서를 목록 한 줄로 */
+function 상자항목(코드) {
+  return {
     코드,
     제목:   $('#q-title').value.trim(),
-    /* 전화번호까지 같이 담는다 — 저장함에서 번호로 찾을 수 있게 */
+    /* 전화번호까지 같이 담는다 — 견적서함에서 번호로 찾을 수 있게 */
     고객:   [$('#q-org').value.trim(), $('#q-name').value.trim(), $('#q-tel').value.trim()]
               .filter(Boolean).join(' · '),
     행사일: $('#q-date').value,
     금액:   $('#s-total').textContent.trim(),
     항목:   rows.length,
     때:     Date.now(),
-  });
-  if (이미 >= 0) 목록.splice(이미 + 1, 1);   // 같은 견적서는 하나만 — 새로 담은 것을 남긴다
+  };
+}
 
+/* ── 손님 화면: 「지금 이 견적서 담기」(예전 그대로) ── */
+function 견적서담기() {
+  if (IS_ADMIN) {
+    if (자동저장('지금')) toast('저장했습니다 · 보낸 견적서함에 있습니다');
+    else toast('저장할 내용이 없습니다 · 항목이나 고객 정보를 먼저 넣어 주세요');
+    return;
+  }
+  const 코드 = encodeState();
+  const 목록 = 저장목록();
+  const 이미 = 목록.findIndex((q) => q.코드 === 코드);
+  if (이미 >= 0) 목록.splice(이미, 1);   // 같은 견적서는 하나만 — 새로 담은 것을 남긴다
+  목록.unshift(상자항목(코드));
   if (!저장목록쓰기(목록)) { toast('이 브라우저에서 저장이 막혀 있습니다'); return; }
   저장개수표시();
   저장함그리기();
@@ -1861,28 +1963,147 @@ function 견적서담기() {
     .catch((e) => { 맞춤표시('오류', e.message); toast('담았지만 다른 기기에는 아직 못 올렸습니다'); });
 }
 
+/* ── 관리자: 자동 저장 ─────────────────────────────────────
+   이유 — ''(고친 것 저장) · '보냄'(발송 · 링크 복사) · '인쇄' · '지금'(손으로 저장).
+   고친 것이 없으면 '' 는 아무것도 하지 않는다. 빈 견적서는 저장하지 않는다. */
+let 자동타이머;
+function 자동저장예약() { clearTimeout(자동타이머); 자동타이머 = setTimeout(() => 자동저장(''), 1200); }
+
+function 새번호() {
+  const d = new Date(), 두 = (x) => String(x).padStart(2, '0');
+  return 'Q' + String(d.getFullYear()).slice(2) + 두(d.getMonth() + 1) + 두(d.getDate()) + '-' +
+         Math.random().toString(36).slice(2, 5).toUpperCase().padEnd(3, '0');
+}
+const 빈견적서 = () => !rows.length && !INFO.some((k) => $('#q-' + k).value.trim());
+
+function 자동저장(이유) {
+  if (!IS_ADMIN) return false;
+  clearTimeout(자동타이머);
+  const 내용 = 내용만();
+  if (!이유 && 내용 === 기준내용) return false;          // 연 뒤로 고친 것이 없다
+  if (빈견적서()) return false;
+  if (!견적번호) 견적번호 = 새번호();
+  if (이유 === '보냄') 보낸때 = Date.now();
+  const 코드 = encodeState();
+  history.replaceState(null, '', location.pathname + location.search + '#q=' + 코드);
+
+  const 항목 = 상자항목(코드);
+  const 뺄 = (지난코드 && 지난코드 !== 코드) ? [지난코드] : [];
+  /* 이 기기 — 같은 번호의 옛 판과 바로 전 코드를 지우고 맨 위에 */
+  const 목록 = 저장목록().filter((q) => q.코드 !== 코드 && 뺄.indexOf(q.코드) < 0 && 코드속(q.코드).n !== 견적번호);
+  목록.unshift(항목);
+  if (!저장목록쓰기(목록)) { 자동표시('막힘'); return false; }
+
+  지난코드 = 코드; 기준내용 = 내용; 저장한때 = 항목.때;
+  $('#auto-dup').hidden = true;
+  저장개수표시();
+  if (!$('#box-modal').hidden) 저장함그리기();
+  자동표시();
+  if (함께쓰나()) 올리기예약(항목, 뺄, 이유 ? 300 : 8000);
+  return true;
+}
+
+/* ── 서버에 올리기: 줄을 세워 하나씩. 실패하면 30초 뒤 다시, 창을 닫을 때는 sendBeacon ── */
+let 올림타이머, 올리는중 = false;
+
+function 올리기예약(항목, 뺄, 지연) {
+  const 대기 = 대기목록();
+  const 열쇠 = 묶음열쇠(항목);
+  const 앞 = 대기.find((w) => w && w.항목 && 묶음열쇠(w.항목) === 열쇠);
+  const 합친뺄 = [];
+  [].concat(앞 ? (앞.뺄 || []) : [], 앞 ? [앞.항목.코드] : [], 뺄).forEach((c) => {
+    if (c && c !== 항목.코드 && 합친뺄.indexOf(c) < 0) 합친뺄.push(c);
+  });
+  const 새대기 = 대기.filter((w) => w !== 앞);
+  새대기.push({ 항목, 뺄: 합친뺄 });
+  대기쓰기(새대기);
+  clearTimeout(올림타이머);
+  올림타이머 = setTimeout(서버올리기, 지연);
+}
+
+async function 서버올리기() {
+  if (올리는중 || !함께쓰나()) return;
+  const 대기 = 대기목록();
+  if (!대기.length) return;
+  올리는중 = true;
+  자동표시('올리는중');
+  let j = null, 실패 = null;
+  for (const w of 대기) {
+    if (!w || !w.항목) continue;
+    try {
+      j = await 보관서버부르기('boxPut', { 항목: w.항목 });
+      for (const c of (w.뺄 || [])) j = await 보관서버부르기('boxDel', { 코드: c });
+      /* 올린 것만 대기에서 뺀다 — 그사이 같은 견적서가 또 들어왔으면 그것은 남는다 */
+      대기쓰기(대기목록().filter((x) => x && x.항목 && x.항목.코드 !== w.항목.코드));
+    } catch (e) { 실패 = e; break; }
+  }
+  올리는중 = false;
+  if (j) 서버목록받기(j);
+  clearTimeout(올림타이머);
+  if (실패) {
+    맞춤표시('오류', 실패.message);
+    자동표시('오류');
+    올림타이머 = setTimeout(서버올리기, 30000);
+    return;
+  }
+  자동표시();
+  if (대기목록().length) 올림타이머 = setTimeout(서버올리기, 1500);
+}
+
+/* 다른 창(메일 쓰기)으로 넘어가거나 창을 닫을 때 — 고친 것을 바로 저장하고 서버에도 던져 둔다 */
+function 떠날때올리기() {
+  if (!IS_ADMIN) return;
+  자동저장('');
+  if (!함께쓰나() || !navigator.sendBeacon) return;
+  const 대기 = 대기목록();
+  if (!대기.length) return;
+  const 보내 = (o) => { try { navigator.sendBeacon(보관서버, JSON.stringify(Object.assign({ pw: 보관암호() }, o))); } catch (e) {} };
+  대기.forEach((w) => {
+    if (!w || !w.항목) return;
+    보내({ action: 'boxPut', 항목: w.항목 });
+    (w.뺄 || []).forEach((c) => 보내({ action: 'boxDel', 코드: c }));
+  });
+  /* 대기는 그대로 둔다 — 다음에 열면 다시 올린다(같은 것을 두 번 올려도 하나로 합쳐진다) */
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') 떠날때올리기(); });
+window.addEventListener('pagehide', 떠날때올리기);
+
+/* 관리자 줄의 저장 상태 */
+function 자동표시(상태) {
+  const 칸 = $('#auto-state');
+  if (!칸) return;
+  const 번호 = 견적번호 ? ' · 견적번호 ' + 견적번호 : '';
+  const 보냄 = 보낸때 ? ' · 보냄 ' + 담은때(보낸때).slice(5) : '';
+  const 저장 = 저장한때 ? 담은때(저장한때).slice(-5) + ' 저장됨' : '';
+  if (상태 === '막힘')     { 칸.textContent = '이 브라우저에서 저장이 막혀 있습니다 · 인쇄 · PDF 저장으로 남겨 두세요'; return; }
+  if (상태 === '올리는중') { 칸.textContent = (저장 || '저장됨') + ' · 다른 기기에도 올리는 중…' + 번호; return; }
+  if (상태 === '오류')     { 칸.textContent = (저장 || '저장됨') + '(이 기기) · 서버에는 곧 다시 올립니다' + 번호; return; }
+  if (!저장 && !견적번호)  { 칸.textContent = '자동 저장 켜짐 — 고치거나 보내면 「보낸 견적서함」에 저절로 저장됩니다'; return; }
+  칸.textContent = (저장 || '견적서함에 있는 견적서') + 번호 + 보냄;
+}
+
 /* 띄어쓰기 · 가운뎃점 · 줄표를 지우고 견준다 — 01012345678 로도 010-1234-5678 이 찾아진다 */
 const 납작 = (v) => String(v == null ? '' : v).toLowerCase().replace(/[\s\-·.,()]/g, '');
 let 보여준목록 = [];
 
 function 저장함그리기() {
-  const 다 = 저장목록();
+  const 다 = 묶은목록();
   const 찾는말 = 납작(($('#box-find') || {}).value);
   const 목록 = 찾는말
-    ? 다.filter((q) => 납작([q.제목, q.고객, q.행사일].join(' ')).indexOf(찾는말) >= 0)
+    ? 다.filter((q) => 납작([q.제목, q.고객, q.행사일, q.번호].join(' ')).indexOf(찾는말) >= 0)
     : 다;
   보여준목록 = 목록;
   const box = $('#box-list');
 
   $('#box-found').textContent = !다.length ? ''
     : 찾는말 ? (목록.length ? 다.length + '개 중 ' + 목록.length + '개' : '')
-            : 다.length + '개 담겨 있습니다';
+            : 다.length + '개' + (IS_ADMIN ? ' · 고친 시각 순' : ' 담겨 있습니다');
 
   if (찾는말 && !목록.length) {
     box.innerHTML =
       '<div style="padding:1.5rem 1rem;text-align:center;font-size:.86rem;color:#52525b;' +
       'border:1px dashed rgba(255,255,255,.12);border-radius:.8rem;line-height:1.8;">' +
-      '찾는 견적서가 없습니다.<br>회사명 · 이름 · 전화번호 · 행사명으로 찾아보세요.</div>';
+      '찾는 견적서가 없습니다.<br>회사명 · 이름 · 전화번호 · 행사명 · 견적번호로 찾아보세요.</div>';
     return;
   }
 
@@ -1890,13 +2111,29 @@ function 저장함그리기() {
     box.innerHTML =
       '<div style="padding:1.5rem 1rem;text-align:center;font-size:.86rem;color:#52525b;' +
       'border:1px dashed rgba(255,255,255,.12);border-radius:.8rem;line-height:1.8;">' +
-      '담아둔 견적서가 없습니다.<br>위 <strong style="color:#71717a;">담기</strong> 를 누르면 여기 쌓입니다.</div>';
+      (IS_ADMIN ? '아직 저장된 견적서가 없습니다.<br>견적서를 고치거나 보내면 여기 저절로 쌓입니다.'
+                : '담아둔 견적서가 없습니다.<br>위 <strong style="color:#71717a;">담기</strong> 를 누르면 여기 쌓입니다.') +
+      '</div>';
     return;
   }
 
-  box.innerHTML = 목록.map((q, i) =>
-    '<div style="display:flex;align-items:center;gap:.7rem;padding:.85rem 1rem;border-radius:.8rem;' +
-        'background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);">' +
+  const 칩 = (글, 색, 바탕) => '<span style="display:inline-block;padding:.08rem .45rem;border-radius:999px;font-size:.7rem;' +
+    'font-weight:700;color:' + 색 + ';background:' + 바탕 + ';margin-right:.35rem;">' + 글 + '</span>';
+
+  box.innerHTML = 목록.map((q, i) => {
+    const 지금 = IS_ADMIN && q.번호 && q.번호 === 견적번호;
+    let 상태 = '';
+    if (q.보냄) {
+      상태 = 칩('보냄 ' + 담은때(q.보냄).slice(5), '#FCD34D', 'rgba(245,158,11,.14)') +
+             ((+q.때 || 0) > q.보냄 + 60000 ? '그 뒤 고침 ' + 담은때(q.때).slice(5) : '');
+    } else if (q.번호) {
+      상태 = 칩('작성 중', '#d4d4d8', 'rgba(255,255,255,.08)') + 담은때(q.때).slice(5) + ' 저장';
+    } else {
+      상태 = 담은때(q.때) + ' 담음';
+    }
+    if (지금) 상태 = 칩('지금 여는 중', '#86EFAC', 'rgba(34,197,94,.14)') + 상태;
+    return '<div style="display:flex;align-items:center;gap:.6rem;padding:.85rem 1rem;border-radius:.8rem;' +
+        'background:rgba(255,255,255,.04);border:1px solid ' + (지금 ? 'rgba(34,197,94,.35)' : 'rgba(255,255,255,.09)') + ';">' +
       '<div style="flex:1;min-width:0;">' +
         '<div style="font-size:.9rem;font-weight:700;color:#e4e4e7;white-space:nowrap;' +
             'overflow:hidden;text-overflow:ellipsis;">' + esc(q.제목 || '이름 없는 견적서') + '</div>' +
@@ -1907,23 +2144,70 @@ function 저장함그리기() {
              /* 단가가 전부 「협의」면 합계가 0원으로 나온다. 그럴 땐 금액을 아예 빼는 게 낫다 */
              (+String(q.금액 || '').replace(/[^0-9]/g, '') > 0) ? esc(q.금액) : ''
             ].filter(Boolean).join(' · ') + '</div>' +
-        '<div style="margin-top:.2rem;font-size:.72rem;color:#52525b;">' + 담은때(q.때) + ' 담음</div>' +
+        '<div style="margin-top:.3rem;font-size:.72rem;color:#71717a;line-height:1.7;">' + 상태 +
+            (q.번호 ? ' <span style="color:#52525b;">· ' + esc(q.번호) + '</span>' : '') + '</div>' +
       '</div>' +
-      '<button type="button" class="btn-ghost box-open" data-i="' + i + '" ' +
-          'style="padding:.5rem .85rem;font-size:.8rem;flex:none;">불러오기</button>' +
+      '<div style="display:flex;flex-direction:column;gap:.35rem;flex:none;">' +
+        '<button type="button" class="btn-ghost box-open" data-i="' + i + '" ' +
+            'style="padding:.45rem .8rem;font-size:.8rem;justify-content:center;">' + (IS_ADMIN ? '고치기' : '불러오기') + '</button>' +
+        (IS_ADMIN ? '<button type="button" class="btn-ghost box-copy" data-i="' + i + '" title="이 견적서를 바탕으로 새 견적서 만들기" ' +
+            'style="padding:.45rem .8rem;font-size:.8rem;justify-content:center;color:#a1a1aa;">복사</button>' : '') +
+      '</div>' +
       '<button type="button" class="btn-ghost box-del" data-i="' + i + '" title="지우기" ' +
           'style="padding:.5rem .6rem;font-size:.8rem;flex:none;color:#a1a1aa;">' +
         '<iconify-icon icon="solar:trash-bin-trash-bold" style="font-size:16px;"></iconify-icon></button>' +
-    '</div>').join('');
+    '</div>';
+  }).join('');
 }
 
-$('#btn-box').addEventListener('click', () => {
+/* 지금 고치던 것을 먼저 저장하고, 다른 견적서를 화면에 올린다 */
+function 견적서열기(코드, 복사본) {
+  if (IS_ADMIN) 자동저장('');
+  if (!decodeState(코드)) return false;
+  render();
+  관리자표시();
+  if (복사본) {
+    견적번호 = ''; 보낸때 = 0; 원본지문 = ''; 지난코드 = ''; 저장한때 = 0;
+    history.replaceState(null, '', location.pathname + location.search + '#q=' + encodeState());
+  } else {
+    지난코드 = 코드;
+    const 있던 = 저장목록().find((q) => q.코드 === 코드);
+    저장한때 = 있던 ? (+있던.때 || 0) : 0;
+  }
+  기준내용 = 내용만();
+  $('#auto-dup').hidden = true;
+  자동표시();
+  return true;
+}
+
+function 견적서함열기() {
   $('#box-find').value = '';
   저장함그리기();
   맞춤표시(함께쓰나() ? '켬' : '끔');
   $('#box-modal').hidden = false;
   if (함께쓰나()) 맞추기();
-});
+}
+$('#btn-box').addEventListener('click', 견적서함열기);
+
+/* 새 견적서 — 지금 것은 저장해 두고 빈 견적서로 */
+function 새견적서() {
+  자동저장('');
+  INFO.forEach((k) => { $('#q-' + k).value = ''; });
+  rows = [];
+  document.querySelectorAll('#catalog input[data-id]').forEach((cb) => { cb.checked = false; });
+  $('#s-discount').value = '0';
+  $('#s-total-ov').value = '';
+  $('#s-vatmode').value = '별도';
+  견적번호 = ''; 보낸때 = 0; 원본지문 = ''; 지난코드 = ''; 저장한때 = 0;
+  render();
+  관리자표시();
+  기준내용 = 내용만();
+  $('#auto-dup').hidden = true;
+  자동표시();
+  $('#box-modal').hidden = true;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  toast('새 견적서를 시작합니다 · 앞의 견적서는 보낸 견적서함에 있습니다');
+}
 
 $('#box-sync-btn').addEventListener('click', async () => {
   if (함께쓰나()) {
@@ -1948,20 +2232,23 @@ $('#box-sync-btn').addEventListener('click', async () => {
 $('#box-close').addEventListener('click', () => { $('#box-modal').hidden = true; });
 $('#box-modal').addEventListener('click', (e) => { if (e.target.id === 'box-modal') $('#box-modal').hidden = true; });
 $('#box-save').addEventListener('click', 견적서담기);
+$('#box-new').addEventListener('click', 새견적서);
+$('#auto-new').addEventListener('click', 새견적서);
+$('#auto-box').addEventListener('click', 견적서함열기);
 $('#box-find').addEventListener('input', 저장함그리기);
 
 $('#box-list').addEventListener('click', (e) => {
   const 열기   = e.target.closest('.box-open');
+  const 복사   = e.target.closest('.box-copy');
   const 지우기 = e.target.closest('.box-del');
 
-  if (열기) {
-    const q = 보여준목록[+열기.dataset.i];
-    if (q && decodeState(q.코드)) {
-      render();
-      관리자표시();
+  if (열기 || 복사) {
+    const q = 보여준목록[+(열기 || 복사).dataset.i];
+    if (q && 견적서열기(q.코드, !!복사)) {
       $('#box-modal').hidden = true;
       window.scrollTo({ top: 0, behavior: 'smooth' });
-      toast('견적서를 불러왔습니다');
+      toast(복사 ? '복사본을 열었습니다 · 고치면 새 견적서로 저장됩니다'
+           : IS_ADMIN ? '견적서를 열었습니다 · 고치면 이 자리에 저장됩니다' : '견적서를 불러왔습니다');
     } else {
       toast('이 견적서를 불러오지 못했습니다');
     }
@@ -1980,20 +2267,36 @@ $('#box-list').addEventListener('click', (e) => {
     }
     const 뺀것 = 보여준목록[+지우기.dataset.i];
     if (!뺀것) return;
+    const 열쇠 = 묶음열쇠(뺀것);
     const 목록 = 저장목록();
-    const i = 목록.findIndex((x) => x.코드 === 뺀것.코드);
-    if (i >= 0) 목록.splice(i, 1);
-    저장목록쓰기(목록);
+    const 뺄코드 = 목록.filter((x) => 묶음열쇠(x) === 열쇠).map((x) => x.코드);
+    저장목록쓰기(목록.filter((x) => 묶음열쇠(x) !== 열쇠));
+    대기쓰기(대기목록().filter((w) => w && w.항목 && 묶음열쇠(w.항목) !== 열쇠));
+    if (IS_ADMIN && 뺀것.번호 && 뺀것.번호 === 견적번호) {
+      /* 지금 화면의 견적서를 지웠다 — 화면은 그대로 두되, 더 고치기 전에는 다시 저장하지 않는다 */
+      지난코드 = ''; 저장한때 = 0; 기준내용 = 내용만();
+      자동표시();
+    }
     저장개수표시();
     저장함그리기();
     toast('지웠습니다');
-    if (함께쓰나() && 뺀것) {
+    if (함께쓰나() && 뺄코드.length) {
       맞춤표시('맞추는중');
-      보관서버부르기('boxDel', { 코드: 뺀것.코드 })
-        .then(서버목록받기)
+      (async () => {
+        let j = null;
+        for (const c of 뺄코드) j = await 보관서버부르기('boxDel', { 코드: c });
+        return j;
+      })()
+        .then((j) => { if (j) 서버목록받기(j); })
         .catch((e) => { 맞춤표시('오류', e.message); toast('지웠지만 다른 기기에는 아직 반영 못 했습니다'); });
     }
   }
+});
+
+/* 같은 문의 메일을 다시 열었을 때 — 이미 고쳐 둔 견적서가 있으면 알려 준다 */
+$('#auto-dup-open').addEventListener('click', () => {
+  const q = 묶은목록().find((x) => x.번호 === $('#auto-dup').dataset.n);
+  if (q && 견적서열기(q.코드, false)) toast('고쳐 둔 견적서를 열었습니다');
 });
 
 저장개수표시();
@@ -2007,6 +2310,12 @@ function 관리자표시() {
   }
   if (!IS_ADMIN) return;
   $('#admin-bar').hidden = false;
+  $('#btn-box-label').textContent = '보낸 견적서함';
+  $('#box-title').textContent = '보낸 견적서함';
+  $('#box-intro').innerHTML = '작성하거나 보낸 견적서가 <strong style="color:#d4d4d8;">저절로</strong> 모입니다. ' +
+    '「고치기」로 열어 고치면 같은 자리에 저장되고, 「복사」는 그 견적서를 바탕으로 새 견적서를 엽니다.';
+  $('#box-save-label').textContent = '지금 바로 저장';
+  $('#box-new').hidden = false;
   $('#btn-to-customer').hidden = false;
   $('#btn-contract').hidden = false;
   $('#btn-stmt').hidden = false;
@@ -2031,6 +2340,30 @@ if (물음표코드) {
 }
 관리자표시();
 render();
+
+/* ── 보낸 견적서함: 연 직후의 내용을 기준으로 삼는다(고쳐야 저장된다) ── */
+기준내용 = 내용만();
+if (location.hash.startsWith('#q=')) {
+  지난코드 = location.hash.slice(3);
+  const 있던 = 저장목록().find((q) => q.코드 === 지난코드);
+  저장한때 = 있던 ? (+있던.때 || 0) : 0;
+}
+function 같은문의확인() {
+  if (!IS_ADMIN || 견적번호 || !원본지문) return;
+  const 고친것 = 묶은목록().find((q) => q.지문 === 원본지문 && q.번호);
+  if (!고친것) return;
+  $('#auto-dup').dataset.n = 고친것.번호;
+  $('#auto-dup-n').textContent = 고친것.번호 + (고친것.보냄 ? ' · 보냄 ' + 담은때(고친것.보냄).slice(5) : ' · ' + 담은때(고친것.때).slice(5) + ' 저장');
+  $('#auto-dup').hidden = false;
+}
+if (IS_ADMIN) {
+  자동표시();
+  같은문의확인();
+  if (함께쓰나()) {
+    if (대기목록().length) 올림타이머 = setTimeout(서버올리기, 2500);
+    else 맞추기().then(같은문의확인);   // 다른 기기에서 고친 것까지 목록을 맞춰 둔다
+  }
+}
 
 /* ── 세줄 메뉴 ── */
 (function () {
